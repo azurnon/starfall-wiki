@@ -1,4 +1,38 @@
 <!doctype html><html lang=en><meta charset=utf-8><style>
+.mdPage{container-type:inline-size;--pale:#c1cddd;line-height:1.55}
+.mdPage .mdRoster{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.mdRoster button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:start;gap:6px;padding:7px 4px;background:#222633;border:1px solid transparent;color:#dce5f1;border-radius:5px}
+.mdRoster button:is(:hover,[aria-pressed=true]){border-color:#65c5ff;color:#8cd7ff;background:#203c53}
+.mdRoster .pfFace{max-width:80px}.mdRoster b,.mdMembers b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.mdPage .mdHead,.mdPage #dual,.mdPage .mdGuide{margin:16px 0;padding:18px}
+.mdPage .mdHead{background:linear-gradient(112deg,#253a4d,#252835);border-left:3px solid #68c7ff}
+.mdTop,.mdLinks,.mdTop label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.mdTop{justify-content:space-between;margin:10px 0}.mdPage .box>.mdTop:first-child{margin-top:0}
+.mdPage .mdTop :is(h2,h3),.mdPage .mdTeam h3{margin:0}
+.mdPage select{max-width:100%;min-width:0;padding:8px 11px;color:#e2eeff;background:#151e29;border:1px solid #414959;font-size:14px;border-radius:4px}
+.mdPage .mdLinks a{color:#92d6ff;font-weight:600;background:#182737;padding:5px 10px;border-radius:4px;font-size:14px}
+.mdPage .mdLinks a:hover{background:#164469}
+.mdDuo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mdPage .mdDuo>.box{margin:0;padding:17px}
+.mdMembers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0 10px}
+.mdMembers>div{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.mdMembers>div>a{display:flex;flex-direction:column;align-items:center;width:100%;gap:5px;justify-content:center;color:#ecf1ff}
+.mdMembers .pfFace{max-width:92px}.mdMembers a:hover b{color:#73cfff}
+.mdMembers>div>a.mdPet{color:#a6defe;font-size:13px;line-height:1.25;margin-top:7px;overflow-wrap:anywhere}
+.mdPet img{width:36px;height:36px;object-fit:contain;background:#181c25;border-radius:50%}
+.mdTier{background:#171b24;padding:2px 7px;color:var(--rank);border-radius:4px;font-size:14px}
+.mdTeam .mdTop .label{margin-right:auto}
+.mdPage .mdTeam details{background:#1c202b;padding:9px 11px;border-radius:4px;margin:7px 0}
+.mdTeam summary{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:600;line-height:1.3}
+.mdTeam summary span{flex:1}.mdTeam summary::after{content:'+';color:#83d0ff}.mdTeam details[open] summary::after{content:'−'}
+.mdTeam small{display:block;color:#aebed4;font-weight:400;font-size:13px}.mdTeam>small{margin:14px 0 8px}
+.mdPage .box p{font-size:15px;color:var(--pale);margin:12px 0}.mdPage #dual .mdDuo>div{background:#1c202b;padding:12px;border-radius:4px}
+.mdGuide summary{cursor:pointer;font-weight:700;color:#85d3ff}
+.mdPage .buddies{flex-wrap:wrap}.mdPage .buddies a{max-width:100%}
+@container(max-width:920px){.mdPage .mdRoster{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@container(max-width:740px){.mdDuo{grid-template-columns:1fr}.mdPage .mdDuo>.box,.mdPage .mdHead,.mdPage #dual,.mdPage .mdGuide{padding:12px}.mdPage .driverCards{grid-template-columns:1fr}.mdTeam summary{font-size:14px}}
+@container(max-width:480px){.mdPage .mdRoster{display:flex;overflow-x:auto;padding-bottom:6px}.mdRoster button{flex:0 0 80px}.mdPage .pfFace span{width:18px;height:18px}.mdPage .mdMembers .mdPet{font-size:12px}.mdPage .mdTeam summary{gap:5px}.mdPage .mdTeam details{padding:8px}.mdPage .mdTop label{width:100%}}
+</style><style>
 .sfHome a.enneadPick{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:16px 20px;border:1px solid #354a60;border-left:4px solid #56baff;border-radius:5px;background:linear-gradient(110deg,#203549,#222733);color:#83d1ff;margin:14px 0;line-height:1.45;text-decoration:none}
 .sfHome a.enneadPick:is(:hover,:focus-visible){border-color:#71caff;background:#273d51}
 .enneadPick small{display:block;color:#83d1ff;font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:1.1px}
@@ -387,7 +421,7 @@ function offlineImage(x){
  }
  return iconCache.get(x)
 }
-const $=s=>document.querySelector(s),titles=['Team Tier List','Kibo Tier List','Farming','Research','Saved'],tiers=['T0','T0.5','T1'],show=x=>({Chiyo:'Minamoto Chiyo',Xiaoyu:'Tushan Xiaoyu',Han:'Han Youyou',Lan:'Lan Xiangzi'}[x]||x),slug=x=>({Chiyo:'minamoto-chiyo',Lan:'lan-xiangzi',Xiaoyu:'tushan-xiaoyu',Faridah:'faridah',Han:'han-youyou'}[x]||x.toLowerCase()),img=(x,a='')=>'<img src="'+offlineImage(x)+'" alt="'+a+'">',link=(url,x)=>'<a target="_blank" rel="noopener" href="'+url+'">'+x+'</a>',kl=n=>kLink(n),badge=t=>'<span class="tier t'+t+'">'+tiers[t]+'</span>'
+const $=s=>document.querySelector(s),titles=['Team Tier List','Kibo Tier List','','Research','Saved'],tiers=['T0','T0.5','T1'],show=x=>({Chiyo:'Minamoto Chiyo',Xiaoyu:'Tushan Xiaoyu',Han:'Han Youyou',Lan:'Lan Xiangzi'}[x]||x),slug=x=>({Chiyo:'minamoto-chiyo',Lan:'lan-xiangzi',Xiaoyu:'tushan-xiaoyu',Faridah:'faridah',Han:'han-youyou'}[x]||x.toLowerCase()),img=(x,a='')=>'<img src="'+offlineImage(x)+'" alt="'+a+'">',link=(url,x)=>'<a target="_blank" rel="noopener" href="'+url+'">'+x+'</a>',kl=n=>kLink(n),badge=t=>'<span class="tier t'+t+'">'+tiers[t]+'</span>'
 let tab=0,mode='All',tier='',q='',opened=new Set(),mem={}
 try{mem=JSON.parse(localStorage.starfall1||'{}')}catch{}
 function persist(){try{localStorage.starfall1=JSON.stringify(mem)}catch{$('footer').textContent='Storage unavailable. Progress will last for this session only.'}}
@@ -423,22 +457,22 @@ const pages=['team-tier-list','kibo','farming','research','saved','abyss','main-
 titles.push('Abyss','Main DPS','Character Tier List','Tuning','Characters')
 icons.push('M3 4l9 5 9-5-3 12-6 5-6-5zM8 11l4 4 4-4')
 icons.push('M16 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0M20 9v6M17 12h6')
-function route(){let [page,id]=location.hash.slice(1).split('/');if(!page)page='home';if(page==='dupes'||page==='tuning'){
+function route(){let [page,id]=location.hash.slice(1).split('/');if(!page)page='home';if(page==='farming'){page='home';history.replaceState(null,'','#home')}if(page==='dupes'||page==='tuning'){
  id=gNames.map(slug).includes(id)?id:'ruby';page='characters'
  history.replaceState(null,'','#characters/'+id+'/tuning')
-}if(page==='upgrades')page='characters';if(page==='drivers')page='main-dps';if(page==='teams')page='team-tier-list';if(page==='main-dps'){driver=keys.find(x=>x.toLowerCase()===id)||keys[0];if(other===driver)other=driver==='Morwyn'?'Xiaoyu':'Morwyn'}go(Math.max(0,pages.indexOf(page)),true);if(page==='characters'&&location.hash.split('/')[2])document.querySelector(location.hash.endsWith('/tuning')?'#guideTabs':'.uPick')?.scrollIntoView();if(page==='kibo'&&Object.hasOwn(kmap,id))openK(id);if(page==='team-tier-list'&&teams.some(t=>String(t.i)===id)){flip(+id);document.querySelector('[data-team="'+id+'"]')?.scrollIntoView({block:'start'})}}
+}if(page==='upgrades')page='characters';if(page==='drivers')page='main-dps';if(page==='teams')page='team-tier-list';if(page==='main-dps'){driver=keys.find(x=>x.toLowerCase()===id||slug(x)===id)||'Xiaoyu';other='';mdFilter=''}go(Math.max(0,pages.indexOf(page)),true);if(page==='characters'&&location.hash.split('/')[2])document.querySelector(location.hash.endsWith('/tuning')?'#guideTabs':'.uPick')?.scrollIntoView();if(page==='kibo'&&Object.hasOwn(kmap,id))openK(id);if(page==='team-tier-list'&&teams.some(t=>String(t.i)===id)){flip(+id);document.querySelector('[data-team="'+id+'"]')?.scrollIntoView({block:'start'})}}
 window.addEventListener('hashchange',route)
-const menuGroups=[['Tier lists',[0,7,1]],['Character guides',[9,6]],['Endgame',[5,2]],['Resources',[4,3]]]
+const menuGroups=[['Tier lists',[0,7,1]],['Character guides',[9,6]],['Endgame',[5]],['Resources',[4,3]]]
 const menuIcons=[0,1,2,3,4,8,9,10,12,11,13]
 icons[13]=('M3 10L12 3L21 10V21H15V14H9V21H3Z')
 titles.push('Home')
 const tileArt=['tushan-xiaoyu','73','metsa','starborn','maple','faridah','ruby','shalle','morwyn','mitty']
-const blurbs=['32 calculated teams · Tuning planner','40 Kibo · Aptitudes and factors','Track your weekly targets','CN and JP sources','Your bookmarked lineups','Floor guides and clear records','Find teammates for your carry','Floor 7 tiers by role and Anima','Tuning milestones by character','Teams, builds, rotations and upgrades']
+const blurbs=['32 calculated teams · Tuning planner','40 Kibo · Aptitudes and factors','','CN and JP sources','Your bookmarked lineups','Floor guides and clear records','Teammates, Kibo and two-team splits','Floor 7 tiers by role and Anima','Tuning milestones by character','Teams, builds, rotations and upgrades']
 function portal(){
 return '<div class="sfHome"><h2>Guides</h2>'+new17(10)+`<a class="enneadPick" href="https://promilia.ennead.cc/" target="_blank" rel="noopener noreferrer">
 <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg>
 <span><small>Recommended resource</small><strong>Ennead · Azur Promilia Wiki</strong><span>Look up character skills, compare Anima and gear, or find Kibo on the habitat map.</span></span>
-<b>Visit Ennead ↗</b></a>`+[['Tier lists & teams',[0,7,1,6]],['Character progression',[9]],['Endgame',[5,2]],['Resources',[4,3]]].map(([name,ids])=>'<h3>'+name+'</h3><div class="sfTiles">'+ids.map(i=>'<a href="#'+pages[i]+'"><span class="sfTileArt">'+img(tileArt[i])+'</span><span><b>'+titles[i]+'</b><small>'+blurbs[i]+'</small></span>'+ic(menuIcons[i])+'</a>').join('')+'</div>').join('')+'</div>'}
+<b>Visit Ennead ↗</b></a>`+[['Tier lists & teams',[0,7,1,6]],['Character progression',[9]],['Endgame',[5]],['Resources',[4,3]]].map(([name,ids])=>'<h3>'+name+'</h3><div class="sfTiles">'+ids.map(i=>'<a href="#'+pages[i]+'"><span class="sfTileArt">'+img(tileArt[i])+'</span><span><b>'+titles[i]+'</b><small>'+blurbs[i]+'</small></span>'+ic(menuIcons[i])+'</a>').join('')+'</div>').join('')+'</div>'}
 function render(){
 const navLink=i=>'<a href="#'+pages[i]+'" '+(tab===i?'aria-current="page"':'')+' onclick="closeDrawer()">'+ic(menuIcons[i])+titles[i]+'</a>'
 $('#sfNav').innerHTML=navLink(10)+menuGroups.map(([name,ids])=>'<h2>'+name+'</h2>'+ids.map(navLink).join('')).join('')
@@ -455,16 +489,16 @@ mobileNav.addEventListener('change',closeDrawer)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()})
 function sfSearch(){
 let v=$('#sfQuery').value.trim().toLowerCase()
-const list=[...['Vespervamp','Owlnighter'].map((n,i)=>[n,'characters/minamoto-chiyo','Kibo',i?'500355-owlnighter':'500360-vespervamp']),...pages.flatMap((p,i)=>i===8?[]:[[titles[i],p,'Guide',tileArt[i]]]),...gNames.filter(()=>/tuning|dupe/.test(v)).map(n=>[show(n)+' Tuning','characters/'+slug(n)+'/tuning','Characters',slug(n)]),...gNames.map(n=>[show(n),'characters/'+slug(n),'Characters',slug(n)]),...keys.map(n=>[show(n),'main-dps/'+n.toLowerCase(),'Main DPS',slug(n)]),...klist.map(r=>[r.en[0],'kibo/'+r.id,'Kibo',r.id])]
+const list=[...['Vespervamp','Owlnighter'].map((n,i)=>[n,'characters/minamoto-chiyo','Kibo',i?'500355-owlnighter':'500360-vespervamp']),...pages.flatMap((p,i)=>i===8||i===2?[]:[[titles[i],p,'Guide',tileArt[i]]]),...gNames.filter(()=>/tuning|dupe/.test(v)).map(n=>[show(n)+' Tuning','characters/'+slug(n)+'/tuning','Characters',slug(n)]),...gNames.map(n=>[show(n),'characters/'+slug(n),'Characters',slug(n)]),...keys.map(n=>[show(n),'main-dps/'+n.toLowerCase(),'Main DPS',slug(n)]),...klist.map(r=>[r.en[0],'kibo/'+r.id,'Kibo',r.id])]
 const matches=list.filter(([name,p,t])=>(name+' '+t).toLowerCase().includes(v)).slice(0,10)
 $('#sfFound').innerHTML=matches.map(([name,p,t,pic])=>'<a href="#'+p+'" onclick="this.closest(\'dialog\').close()">'+(pic?img(pic):ic(13))+'<b>'+name+'</b><small>'+t+'</small></a>').join('')||'<p>No matches found</p>'
 }
 function findGuide(){closeDrawer();$('#sfQuery').value='';sfSearch();$('#sfSearch').showModal();$('#sfQuery').focus()}
 
 
-function go(i,back=false){if($('#kdialog').open)$('#kdialog').close();if(i===6&&!back){driver=keys[0];if(other===driver)other='Morwyn'}if(!back&&location.hash!=='#'+pages[i])history.pushState(null,'','#'+pages[i]);document.body.classList.toggle('deep',i>=5);document.title=titles[i]+' • Starfall | Azur Promilia';window.scrollTo(0,0);pfPlanner=i===0&&/^#team-tier-list\/\d+$/.test(location.hash);tab=i;$('#page').classList.remove('pfPage');closeDrawer();document.body.classList.toggle('landing',i===10);mode='All';q=tier='';kRole=kChar=kMark='';opened.clear();render()
+function go(i,back=false){if($('#kdialog').open)$('#kdialog').close();if(i===6&&!back){driver='Xiaoyu';other='';mdFilter=''}if(!back&&location.hash!=='#'+pages[i])history.pushState(null,'','#'+pages[i]);document.body.classList.toggle('deep',i>=5);document.title=titles[i]+' • Starfall | Azur Promilia';window.scrollTo(0,0);pfPlanner=i===0&&/^#team-tier-list\/\d+$/.test(location.hash);tab=i;$('#page').classList.remove('pfPage');closeDrawer();document.body.classList.toggle('landing',i===10);mode='All';q=tier='';kRole=kChar=kMark='';opened.clear();render()
 if(i===10){$('#page').innerHTML=portal();return}
-$('#page').innerHTML='<div class="flex title"><h2>'+['Team Tier List','Kibo tier list','Farming checklist','Research & updates','Saved teams','Abyss & endgame','Main DPS teammates','Character rankings','Character Tuning','Characters'][tab]+'</h2><span id=count></span>'+(i==0?'<button class="push box" style="padding:8px 12px" onclick="go(5)">'+ic(7)+' Abyss pairs</button>':'')+'</div><div id=tools></div><section id=list></section>';if(i===0||i===7)pfInit(i===0);else if([1,6,8].includes(i))$('#tools').insertAdjacentHTML('beforebegin',new17(i))
+$('#page').innerHTML='<div class="flex title"><h2>'+['Team Tier List','Kibo tier list','','Research & updates','Saved teams','Abyss & endgame','Main DPS teammates','Character rankings','Character Tuning','Characters'][tab]+'</h2><span id=count></span>'+(i==0?'<button class="push box" style="padding:8px 12px" onclick="go(5)">'+ic(7)+' Abyss pairs</button>':'')+'</div><div id=tools></div><section id=list></section>';if(i===0||i===7)pfInit(i===0);else if(i===1)$('#tools').insertAdjacentHTML('beforebegin',new17(i))
 tools();paintRows()}
 function tools(){if(tab===0&&!pfPlanner){pfTimedTools();return}if(tab==2||tab==3||tab>=5)return
 let opts=tab==1?['All',...tiers]:['All','General','Boss','AoE','Budget']
@@ -483,7 +517,6 @@ return '<div class=auditline>'+evidence+' · '+link('https://game8.jp/azurpromil
 function detail(a){let d=loadouts[a.c[0]],rotation=a.rot||({4:'Generate Wind with Lily, then use Maple to supply Light. Enter Tushan Xiaoyu with both marks ready and charge before refreshing her enhanced state.',5:'Group enemies with Metsa and set up Wind. Leave Mitty for Lightning, then use Morwyn’s skill string and reset with her ultimate.',6:'Use Radiva and copy Lightning with Starborn. Break with Faridah and swap to Ruby with Fire and Lightning available.',7:'Apply Luruka’s debuff, generate Lightning with Mitty, then use Ruby’s skill to reload before her ultimate.'}[a.i]||d[5]);return '<div class=details>'+copyDetails(a)+teamEvidence(a.i)+'<div class=label>'+d[3]+'</div><p>'+a.note+'</p><div class=grid>'+a.c.map((x,j)=>{let l=loadouts[x],alt=[...new Set([String(l[1]),...l[2].split(' '),...({1:{Mitty:['167']},10:{Starborn:['200']},9:{Han:['86'],Terara:['183']},12:{Mitty:['73']},21:{Abby:['108','116A']}}[a.i]?.[x]||[])])].filter(n=>n&&n!=a.k[j]);return '<div class=box><b>'+show(x)+'</b> <small>'+who[x]+'</small><br>'+kl(a.k[j])+buildLink(x,a.k[j],'Character guide')+'<br><small>'+markText(kmap[a.k[j]])+' · '+kmap[a.k[j]].title+'<br>'+(alt.length?'Alternatives · '+alt.map(kl).join(', '):'')+'<br>Gear · '+profileSets[characterBuilds[x][2]][0]+'</small></div>'}).join('')+'</div><h3 style="margin-top:18px">Rotation</h3><p>'+rotation+'</p>'+([0,1,2,3,6,8,9].includes(a.i)?'<p>'+d[6]+'</p>':'')+'</div>'}
 function card(a){let o=opened.has(a.i);return '<article data-team="'+a.i+'" class="card '+(a.moved?'raised ':'')+(o?'open':'')+'"><div class=row onclick="flip('+a.i+')">'+badge(a.t)+a.c.map((x,j)=>'<div class=pair><div class=portrait>'+img(slug(x))+(j?'':img(loadouts[x][0],loadouts[x][0]))+'<em class="'+(copies(x)?'plus':'')+'">C'+copies(x)+'</em></div><div><b>'+show(x)+'</b><div class=pet>'+img(a.k[j])+K[a.k[j]][0]+'</div></div></div>').join('')+'<div class=tag>'+a.tag+(a.moved?'<span class=uptier>Was '+tiers[a.base]+'</span>':'')+'</div><div class="flex end"><button aria-label="Save '+a.tag+'" aria-pressed="'+!!mem['s'+a.i]+'" class="'+(mem['s'+a.i]?'saved':'')+'" onclick="event.stopPropagation();mark('+a.i+')">'+ic(4)+'</button><button class=expand aria-label="Details for '+a.tag+'" aria-expanded="'+o+'">'+ic(5)+'</button></div></div>'+(o?detail(a):'')+'</article>'}
 
-const standard=[[171,'Tushan Xiaoyu'],[73,'Metsa'],[73,'Starborn'],[177,'Morwyn'],[86,'Maple'],[48,'Mitty'],[147,'Mitty · alternative'],[189,'Grouping'],[62,'Light marks']]
 const sources={
 jp:'https://klosebox.com/game/azur-promilia/19341/',
 ruby:'https://yuanaruru.com/azur-promilia-wiki/community/teams/',
@@ -504,7 +537,7 @@ const stages=[
 [['Wind / Fire','Wind and Fire damage +25%.',3,6],['Earth or Water / Lightning','The damage multiplier during break rises to 220%. Save your burst until the bar breaks.',2,1],['Wind / Fire','EX Power +200. Spend marks while your damage dealer is active.',3,9],['Light / Water','Use a charged attack within three seconds of Starflash to restore ten team ultimate energy. This can trigger every 30 seconds.',0,2],['Wind / Fire','Gain 50 EX Power per mark for 24 seconds, up to five stacks.',3,9],['Earth or Water / Lightning','After a Kibo special, the active character gains 30% break efficiency for 15 seconds.',2,1],['Wind / Light','An Amplify or Support character’s Skill cuts incoming team damage in half for 20 seconds. Refresh it before dangerous attacks.',3,2]]]
 const setups=[
 ['JP clear',3,1,'A Japanese player earned three stars with this lineup. Equip three Frogremi across the two halves, including one on Maple.'],
-['Two Frogremi',3,1,'Keep the same six characters and give Maple Mokyun. This saves one Frogremi and matches the standard farming checklist.'],
+['Two Frogremi',3,1,'Keep the same six characters and give Maple Mokyun. This saves one Frogremi.'],
 ['Break burst',0,2,'Use Starborn with Tushan Xiaoyu. Save Abby and Luruka for Shalle. Check for two matching marks before committing to a throw.'],
 ['Lower cost',4,1,'Lily replaces Metsa. You keep Starborn on the boss team but lose Metsa’s healing and grouping.'],
 ['Ruby + Tushan Xiaoyu',0,-10,'Suggested split. Use Faridah for break and Luruka for healing. This variant leaves Starborn with Tushan Xiaoyu.'],
@@ -555,7 +588,7 @@ return `<div class="box abClock"><div><div class=label>December cycle · Floor $
 <div class=abLine><b>Wind & Dark</b> · Enemies take 20% more damage from these elements. <details><summary>Which boon should I pick?</summary><p><b>EX Power</b> · For Tushan Xiaoyu, trigger Wind, Fire or Light EX reactions to gain 75 EX Power for 15s, up to five stacks.</p><p><b>Critical hits</b> · For Shalle, Ruby or Peipei, use normal or charged attacks to build 2% CRIT Rate and 4% CRIT DMG per stack for 12s, up to six stacks.</p><p><b>Kibo special</b> · Use a special before your damage window for a 12% personal damage boost lasting 24s.</p></details></div>
 ${last?`<label class=label for=abPreset>Team pairing · First half → Second half</label><select id=abPreset onchange="location.hash='abyss/rotating/7/'+this.value">${setups.map(([name,x,y],i)=>'<option value="'+i+'" '+(i===p?'selected':'')+'>'+show(abTeam(x).c[0])+' → '+show(abTeam(y).c[0])+' · '+(['JP clear','Mokyun swap','Shalle burst','Lily swap','Ranged sustain','Separate Kibo','Ranged break','Budget Fire','Charged attacks'][i]||name)+'</option>').join('')}</select>
 <p>${note} ${!p?'<a href="#abyss/reports">See Tuning levels</a>':p===2?'<a href="#abyss/reports">See three-star clears</a>':''}</p>`:''}
-<div class=abTimes><b>${last&&!p?'Reported clear':'Suggested teams'} · ${copies.join(' · ')||'Six different Kibo'}</b><a href="#${pages[2]}">Farming checklist ↗</a></div>
+<div class=abTimes><b>${last&&!p?'Reported clear':'Suggested teams'} · ${copies.join(' · ')||'Six different Kibo'}</b><a href="#kibo">Kibo guide ↗</a></div>
 <div class=duo>${chosen.map((q,i)=>abCard(q,i,d)).join('')}</div>
 <details class=box><summary>Missing the timer?</summary><p>Record each half separately. For groups, pull enemies together before using a long attack. For a single boss, keep your second burst ready for a break.</p>${last?'<p>The JP player aimed for 1:10 on Yellow Albi and the second health bar on Seresha during the first break. Adjust the slider to your actual split.</p>':''}<p>Check that both marks are still present when you swap to your main DPS. Upgrade the slower side first.</p></details>
 <p class=muted>Earn three stars on six floors to auto-clear the first three next cycle, or on all seven to auto-clear four. December 22 is the tentative end date. Check the in-game countdown. ${link(jpCycle,'JP cycle & boons')} · ${link('https://promilia.wiki/abyss/10100'+n,'CN floor '+n)} · ${link(sources.jp,'JP tactics')}${last?'':' · Enemy names are descriptive translations.'}</p>`
@@ -859,10 +892,9 @@ if(tab==7){
  sh.querySelector('header').remove()
  sh.querySelector('style').textContent+='main{width:100%}.panel{border-radius:4px}#compare{scroll-margin-top:88px}'
  pfDraw();if(location.hash.split('/')[1])pfCompare();return}
-if(tab==6){document.title=show(driver)+' teammates • Starfall';l.innerHTML=drivers();return}
+if(tab==6){document.title=show(driver)+' teammates • Starfall';l.innerHTML=drivers();const rail=$('.mdRoster'),sel=rail.querySelector('[aria-pressed=true]');if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft=sel.offsetLeft-rail.offsetLeft-(rail.clientWidth-sel.offsetWidth)/2;return}
 if(tab==5){l.innerHTML=abyss();rankAbyss();return}
 if(tab==3){l.innerHTML=patchReport()+research;return}
-if(tab==2){let farming=standard.map((a,i)=>i==4&&mem.jp?[73,"Maple"]:a),key=i=>i==4&&mem.jp?"jpCopy":"f"+i,n=farming.filter((x,i)=>mem[key(i)]).length;count(n+' / 9');l.innerHTML='<button class="box" onclick="go(5)">Abyss teams and boss guide</button><h3 style="margin-top:24px">AoE + boss checklist</h3><button class="box" style="color:var(--p);padding:10px" onclick="mem.jp=!mem.jp;persist();paintRows()">'+(mem.jp?'Use Mokyun on Maple instead':'Use the JP clear’s third Frogremi instead')+'</button><p class=muted>'+link(sources.jp,'JP run')+' · '+link(sources.pairs,'CN builds')+' · First six copies equip the two teams. The last three are swaps. On Maple, choose Frogremi for another Wind mark or Mokyun for healing and EX Power. On Mitty, keep Rulnefi for Lightning marks or swap to King Raga if marks are plentiful. Progress stays in this browser.</p><div class=bar><div style="width:'+n/9*100+'%"></div></div>'+farming.map(([x,v],i)=>'<div class="box farm"><span>'+(i+1)+'</span>'+img(x)+'<div>'+kl(x)+'<br><small>#'+x+' · '+v+'</small></div><span class=muted>'+(i<6?'Core':'Optional')+'</span><input type=checkbox aria-label="Collected '+K[x][0]+' '+v+'" '+(mem[key(i)]?'checked':'')+' onchange="mem.'+key(i)+'=this.checked;persist();paintRows()"></div>').join('');return}
 if(tab==1){kView(l,count,empty);return}
 if(tab===0&&!pfPlanner){pfTimedRows(l,empty);return}
 const chRows=[]
@@ -913,20 +945,20 @@ Morwyn:['Lightning + Wind','Sustained EX',846244,'Start with Mitty for Lightning
 ['Mitty Lily','Wind alternative','Lily feeds Wind directly. This keeps the rotation independent of Starborn and Metsa, at the cost of Metsa’s healing.'],
 ['Mitty Lan','Specialized gear','Lan Xiangzi is a conditional swap for a mixed gear setup short on critical rate. The CN guide assumes C2 Lan Xiangzi. Keep a Wind Kibo.']],
 'Game8 and the CN boss guide both recommend Mitty for Lightning marks. If you are planning two teams, allocate Mitty here before considering her for Ruby.','mor jp'],
-Shalle:['Water + Light','Break burst',846247,'Abby can set up the break and two Water marks. Shalle’s enhanced throw needs two of one element. One Water and one Light will not do.',
+Shalle:['Water + Light','Break burst',846247,'Use two Water or two Light marks for the enhanced throw. With Starborn, copy Light before swapping to Shalle. With Nono, save the throw for the break.',
 [['Abby Luruka','Boss burst','Luruka supplies defense reduction, critical buffs and healing. Use Abby to finish the break, check Water marks, then switch to Shalle for the throw.'],
 ['Abby Metsa','Grouped enemies','Metsa groups and heals while Abby handles the break. One CN player reports a 1:30 clear on permanent Tower I, Floor 7.'],
 ['Abby Anais','No Luruka','Anais heals and supplies a second route to the two-mark threshold through Light. Keep Abby for Water and break.'],
 ['Anais Starborn','No Abby','Anais generates Light and Starborn copies it. Both teammates are available free, but you give up a dedicated breaker.']],
 'Abby can spend the same marks she generates. If the throw misses its bonus, check the remaining marks after her finisher and use two Light instead when available.','abby cn water'],
-Ruby:['Fire + Lightning','Ranged damage',846249,'Ruby leads the standard Main DPS characters across the eight lists. Her range helps against moving bosses. For timed fights, start with a breaker and a damage support. For easier mark generation, bring Han Youyou and Mitty.',
+Ruby:['Fire + Lightning','Ranged damage',846249,'Her range helps against moving bosses. For timed fights, start with a breaker and a damage support. For easier mark generation, bring Han Youyou and Mitty.',
 [['Cathbelle Luruka','Break damage','Cathbelle accelerates break. Luruka adds defense reduction, critical support and healing. Use Kibo to cover marks, such as Dreambloom Nine-Tail and Radiva.'],
 ['Faridah Starborn','Offensive break','Faridah handles the break and Starborn copies marks. This is the ranged break team on the Team Tier List page.'],
 ['Mitty Luruka','Ranged sustain','Mitty supplies Lightning and Luruka heals. Check Fire marks before starting Ruby’s burst.'],
 ['Han Mitty','Four-star supports','Han Youyou generates Fire and Mitty generates Lightning. This is an accessible setup for learning ammo management, especially before you have a dedicated breaker.'],
 ['Faridah Luruka','No Cathbelle','Keep Luruka for sustain and replace Cathbelle with Faridah. Bring a Lightning Kibo if your marks run low.']],
 'In 黑禮服え’s 30-second personal damage model with one break, Cathbelle and Luruka led. Cathbelle with Starborn reached 95.58% and Faridah with Starborn reached 92.75%. Before the December 17 fix, that put Faridah about 3% behind Cathbelle with Starborn fixed. This compares Ruby’s damage in that setup, not full-team DPS.','calc cn cath'],
-Peipei:['Earth + Light','Charged burst',846252,'Pengpeng is the key Earth supplier. Nono creates a break window for Peipei’s charged attack. Both are four-star characters.',
+Peipei:['Earth + Light','Charged burst',846252,'Use Abby for a safe opening or Pengpeng for Earth marks. Check for two Earth or two Light marks before charging.',
 [['Pengpeng Nono','Earth core','Pengpeng generates Earth marks and buffs charged attacks. Nono breaks and increases direct damage during break. Leave at least two matching marks for Peipei.'],
 ['Nono Anais','Healing & Light','Anais gives you healing and another mark source. Use Light for Peipei if Nono has spent the Earth marks.'],
 ['Nono Luruka','Sustain','Use Luruka for healing and critical support. Check the Earth supply before charging because this version drops Pengpeng.'],
@@ -953,27 +985,77 @@ Abby:['Water + Wood','Breaker as Main DPS',846248,'Abby normally breaks for Shal
 'The build by 未來可惜r assumes C1 Abby, C1 Anais and level 30 purple gear. Treat it as a specific budget setup. Give Abby to Shalle first if you use her.','roster']}
 const dmSrc={calc:['Damage comparisons','https://yuanaruru.com/azur-promilia-wiki/community/damage/'],jp:['JP Floor 7',sources.jp],mor:['CN Morwyn guide',sources.mor],abby:['CN Shalle clear',sources.abby],cn:['CN rotations',sources.cn],water:['Abby mechanics','https://game8.jp/azurpromilia/846248'],cath:['Cathbelle mechanics','https://game8.jp/azurpromilia/846251'],peng:['Pengpeng mechanics','https://game8.jp/azurpromilia/846260'],nono:['Nono mechanics','https://game8.jp/azurpromilia/846254'],floors:['Tower rewards',sources.floors],general:['JP teams','https://game8.jp/azurpromilia/846810'],early:['CN starter teams','https://www.18183.com/gonglue/202611/9216711.html'],roster:['Ennead roles','https://promilia.ennead.cc/characters']}
 
-const keys=Object.keys(roster),dn=show,face=x=>'<span class=portrait>'+img(slug(x))+'</span>'
-let driver='Xiaoyu',other='Morwyn'
-function pickDriver(x){if(other===x)other=driver;driver=x;history.pushState(null,'','#main-dps/'+x.toLowerCase());paintRows()}
-function selectTrio(x,n){return [x,...roster[x][4][n][0].split(' ')]}
-function dual(){
-let combos=[]
-roster[driver][4].forEach((a,i)=>roster[other][4].forEach((b,j)=>{
-let x=selectTrio(driver,i),y=selectTrio(other,j)
-if(new Set(x.concat(y)).size===6&&!a[0].includes('Mitty Lan')&&!b[0].includes('Mitty Lan'))combos.push([x,y,i,j])
-}))
-combos.sort((a,b)=>a[2]+a[3]-b[2]-b[3]||(other==='Morwyn'?a[3]-b[3]:a[2]-b[2]))
-let best=combos[0],conflict=selectTrio(driver,0).filter(x=>selectTrio(other,0).includes(x))
-return '<div class="flex plan"><h3>Two-team split</h3><label class="flex muted">Second Main DPS <select id="partner" onchange="other=this.value;document.querySelector(\'#dual\').innerHTML=dual()">'+keys.filter(x=>x!==driver).map(x=>'<option value="'+x+'" '+(x===other?'selected':'')+'>'+show(x)+'</option>').join('')+'</select></label></div>'+(best?
-'<p>'+(conflict.length?'Both first picks use '+conflict.map(dn).join(' and ')+'. This split gives each character one slot.':'Both first picks can run together.')+'</p><div class=duo>'+best.slice(0,2).map((trio,j)=>'<div class=split><div class=label>Team '+(j+1)+' · '+roster[trio[0]][4][best[j+2]][1]+'</div><div class=flex>'+trio.map(x=>'<div>'+face(x)+'<b>'+dn(x)+'</b></div>').join('')+'</div></div>').join('')+'</div><small>Suggestions prioritize the listed trios and reserve Starborn for Morwyn in a tie. Check Kibo availability separately.</small>':'<p>Every listed Shalle team uses Abby, Anais or Luruka. The Abby Main DPS team needs all three. Use Abby as Shalle’s breaker and pick another second Main DPS.</p>')}
+const keys=['Chiyo',...Object.keys(roster)],dn=show,face=x=>'<span class=portrait>'+img(slug(x))+'</span>'
+let driver='Xiaoyu',other='',mdFilter=''
+function pickDriver(x){
+ driver=x;other='';mdFilter=''
+ history.pushState(null,'','#main-dps/'+x.toLowerCase());paintRows()
+}
+function mdMembers(a){
+ return `<div class=mdMembers>${a.c.map((n,j)=>`<div><a href="#characters/${slug(n)}">${pfPortrait(n)}<b>${show(n)}</b></a>${a.k?`<a class=mdPet href="${petRoute(a.k[j])}">${img(a.k[j])}${K[a.k[j]][0]}</a>`:''}</div>`).join('')}</div>`
+}
+function mdPool(n){
+ const list=pfScores().filter(a=>a.c[0]===n)
+ return list.length?list:roster[n][4].map(([s,tag,rot])=>({c:[n,...s.split(' ')],tag,rot}))
+}
+function mdStyle(a){return a.h===0?'No breaker':a.tag==='Break'?'With breaker':a.tag}
+function mdTier(a){return `<strong class="mdTier pfB${a.t}">${pfBands[a.t]}</strong>`}
+function mdTeam(a,first){
+ return `<section class="box mdTeam"><div class=mdTop><div class=label>${first?'Fastest estimate':mdStyle(a)}</div>${mdTier(a)} <b>${a.split}</b></div>
+ ${mdMembers(a)}<p>${a.rot}</p></section>`
+}
+function mdSplit(){
+ const pool=mdPool(driver).filter(a=>!mdFilter||mdStyle(a)===mdFilter),lead=pool[0]
+ const options=keys.filter(k=>k!==driver)
+ const combos=[]
+ for(const n of options){
+  if(other&&other!==n)continue
+  const mates=mdPool(n)
+  pool.forEach((a,i)=>mates.forEach((b,j)=>{
+   if(new Set([...a.c,...b.c]).size!==6)return
+   const timed=a.timed&&b.timed&&a.h!==b.h
+   const total=timed?Math.round(a.seconds)+Math.round(b.seconds):null
+   combos.push({a,b,total,order:i+j})
+  }))
+ }
+ combos.sort((a,b)=>(a.total??Infinity)-(b.total??Infinity)||a.order-b.order)
+ const best=combos[0]
+ const menu=`<div class=mdTop><h3>Two-team split</h3><label>Second Main DPS <select id=partner onchange="other=this.value;document.querySelector('#dual').innerHTML=mdSplit()"><option value="">Automatic</option>${options.map(n=>`<option value="${n}" ${n===other?'selected':''}>${show(n)}</option>`).join('')}</select></label></div>`
+ if(!best)return menu+'<p>No listed pair can field six different characters. Pick a different second Main DPS.</p>'
+ const {a,b,total}=best,duo=total&&a.h?[b,a]:[a,b]
+ const clash=lead.c.filter(n=>mdPool(b.c[0])[0].c.includes(n))
+ const overlap=(a.k||[]).filter(k=>b.k?.includes(k)).map(k=>K[k][0])
+ return menu+`<p>${total?`<strong>${clockTime(total)} estimated</strong> · ${total<240?'Under 4:00':'Outside the 3-star target'}`:'Roster suggestion only · No opposite-half timings for this pair.'} ${clash.length?'Both first choices use '+clash.map(show).join(' and ')+', so one lineup changes.':''}</p>
+ <div class=mdDuo>${duo.map((x,i)=>`<div><div class=label>${total?x.boss+' · '+x.split:'Team '+(i+1)}</div>${mdMembers(x)}</div>`).join('')}</div>
+ ${overlap.length?'<p>Both teams use '+[...new Set(overlap)].join(', ')+'. Check your spare Kibo.</p>':''}
+ <a href="#abyss/math/${pfBuild}">Adjust the Abyss calculator ↗</a>`
+}
+function mdGeneral(){
+ if(driver==='Chiyo')return `<section class=box><h3>Chiyo rotation notes</h3><p>Use Skill for one Dark mark. Ult grants two marks and four Hellfire stacks. Spend stacks before refilling to avoid the six-stack cap.</p><a href="#characters/minamoto-chiyo">Build and gear comparison</a> · ${link(chRef,'Skill data')} · ${link(chClip,'Floor 7 comparison')}</section>`
+ const [elem,role,guide,intro,pairs,note,src]=roster[driver]
+ return `<div class="records driverCards">${pairs.map(([s,title,why])=>`<section class="box record"><div class=label>${title}</div><div class="flex buddies">${s.split(' ').map(x=>`<a class=flex href="#characters/${slug(x)}">${face(x)}<b>${show(x)}</b></a>`).join(' + ')}</div><p>${why}</p>${teamBuilds(driver,s)}</section>`).join('')}</div>
+ <section class=box><h3>What to watch for</h3><p>${note}</p><div class="flex refs">${link(clientSources[driver],'Client skill data')}${link('https://game8.jp/azurpromilia/'+guide,'Game8 · '+show(driver))}${link(sources.pairs,'CN team compilation')}${src.split(' ').map(k=>link(dmSrc[k][1],dmSrc[k][0])).join('')}</div></section>`
+}
 function drivers(){
-let [elem,role,guide,intro,pairs,note,src]=roster[driver]
-return `<div class=roster>${keys.map(x=>'<button aria-pressed="'+(x===driver)+'" class="'+(x===driver?'on':'')+'" onclick="pickDriver(\''+x+'\')">'+face(x)+'<span>'+show(x)+'</span></button>').join('')}</div>
-<section class="box driverIntro"><div class="label">${elem} · ${role}</div><h2>${show(driver)} <small>${who[driver]}</small></h2><p>${intro}</p><a href="#rankings/${slug(driver)}">Compare ${show(driver)} · Top two tiers in ${ratings.find(r=>r.name===show(driver)).scores.filter(n=>n!=null&&n<2).length} of ${ratings.find(r=>r.name===show(driver)).scores.filter(n=>n!=null).length} lists</a> · <a href="#characters/${slug(driver)}/tuning">Tuning guide</a></section>
-<div class="records driverCards">${pairs.map(([s,title,why],i)=>'<section class="box record"><div class=label>'+(i?'Alternative':driver==='Abby'||driver==='Cathbelle'?'Optional build':'First pick')+' · '+title+'</div><div class="flex buddies">'+s.split(' ').map(x=>'<div class=flex>'+face(x)+'<div><b>'+dn(x)+'</b><br><small>'+who[x]+'</small></div></div>').join('<span class=muted>+</span>')+'</div><p>'+why+'</p>'+teamBuilds(driver,s)+'</section>').join('')}</div>
-<section class=box><h3>What to watch for</h3><p>${note}</p><div class="flex refs">${link(clientSources[driver],'Client skill data')}${link('https://game8.jp/azurpromilia/'+guide,'Game8 · '+show(driver))}${link(sources.pairs,'CN team compilation')}${src.split(' ').map(k=>link(dmSrc[k][1],dmSrc[k][0])).join('')}</div></section>
-<div class=box id=dual>${dual()}</div><p class="muted note">December 12, 2026 · Version 1.0 · Seven damage dealers plus two optional on-field breakers. ${link('https://promilia.ennead.cc/characters','Character index')}</p>`}
+ const pool=mdPool(driver),top=pool[0],timed=top.timed
+ const desc=driver==='Chiyo'?['Dark','Burst',0,'Use Lan Xiangzi for Dark marks and Luruka for healing and CRIT. With a breaker, restore two Dark marks before Chiyo takes the field.']:roster[driver]
+ const choices=[...pool].filter(a=>!mdFilter||mdStyle(a)===mdFilter)
+ const filters=[...new Set(pool.map(mdStyle))]
+ const names=keys.filter(x=>!['Abby','Cathbelle'].includes(x)).concat(['Cathbelle','Abby'])
+ $('#count').innerHTML='<span class=count>8 carries · 2 optional breakers</span>'
+ return `<div class=mdPage><div class=mdRoster>${names.map(x=>`<button type=button aria-pressed="${driver===x}" onclick="pickDriver('${x}')">${pfPortrait(x)}<b>${show(x)}</b></button>`).join('')}</div>
+ <section class="box mdHead"><div class=mdTop><div><div class=label>${desc[0]} · ${desc[1]}</div><h2>${show(driver)}</h2></div>
+ <select aria-label="Investment preset" id=mdBuild onchange="pfBuild=this.value;paintRows()">${Object.entries(pfModes).map(([v,label])=>`<option value="${v}" ${v===pfBuild?'selected':''}>${label}</option>`).join('')}</select></div>
+ <p>${desc[3]}</p><div class=mdLinks><a href="#characters/${slug(driver)}">Build & upgrades</a><a href="#characters/${slug(driver)}/tuning">Tuning</a>${timed?`<a href="#rankings/${slug(driver)}">Compare DPS</a><a href="#team-tier-list">Team tiers</a>`:''}</div></section>
+ ${timed?`<div class=mdTop><h3>${top.boss} · Floor 7</h3>${filters.length>1?`<select id=mdFilter aria-label="Team style" onchange="mdFilter=this.value;paintRows()"><option value="">All teams</option>${filters.map(f=>`<option ${mdFilter===f?'selected':''}>${f}</option>`).join('')}</select>`:''}</div>
+ <div class=mdDuo>${mdTeam(choices[0],true)}<section class="box mdTeam"><h3>${choices.length>1?'Other teams':'Team notes'}</h3>
+ ${choices.slice(1).map(a=>`<details><summary>${mdTier(a)}<span>${a.c.slice(1).map(show).join(' + ')}<small>${mdStyle(a)}</small></span><b>${a.split}</b></summary>${mdMembers(a)}<p>${a.rot}</p></details>`).join('')}
+ <small>${mdStyle(choices[0])} · Estimated splits use default Abyss settings. Close results can change with gear and timing. ${driver==='Chiyo'?'Chiyo uses Ruby’s reference time.':''}</small>
+ <a href="#abyss/math/${pfBuild}">See calculations ↗</a></section></div>`:'<p>Optional on-field breaker. No timed Main DPS run is modeled here.</p>'}
+ ${timed?'':'<div>'+mdGeneral()+'</div>'}
+ <section class=box id=dual>${mdSplit()}</section>
+ ${timed?`<details class="box mdGuide"><summary>${driver==='Chiyo'?'Rotation notes and sources':'General teams and sources'}</summary>${mdGeneral()}</details>`:''}</div>`
+}
 
 
 icons[10]=('M4 20V10h4v10zM10 20V4h4v16zM16 20V7h4v13z')
