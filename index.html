@@ -2225,21 +2225,22 @@ dupes.Chiyo=[0,'Dark burst','Start at C0. C1 adds Hellfire on entry and improves
 // Utility components: role impact (10), activation reliability (6), coverage (4).
 // Keys are the Anima identifiers from srGear and outfit. A character's anchor earns all 20 points.
 const utility18={
- Maple:{94:[7,5,3],93:[8,5,3],86:[4,5,2],88:[2,6,2],owl:[9,5,4]},
- Starborn:{94:[8,6,3],85:[8,5,3],93:[8,5,3],79:[6,2,3],86:[4,5,2]},
- Mitty:{94:[7,6,3],85:[7,5,3],93:[8,5,3],86:[4,5,2],owl:[9,5,4]},
- Han:{94:[7,5,3],85:[8,5,3],93:[8,5,3],84:[4,5,2],owl:[9,5,4]},
- Lan:{74:[7,5,3],85:[8,5,3],94:[6,5,3],93:[9,5,4],86:[4,5,2]},
- Lily:{85:[8,5,4],94:[6,5,3],93:[8,5,3],86:[5,5,2]},
- Pengpeng:{85:[8,5,4],94:[7,5,3],93:[8,5,3],79:[4,2,2]},
- Faridah:{72:[8,6,3],90:[7,6,3],62:[8,3,3],93:[6,5,3],91:[5,4,4],57:[8,4,4]},
- Cathbelle:{62:[9,6,3],90:[7,6,3],77:[5,5,2],91:[6,5,4],93:[6,5,3],57:[8,5,4]},
- Abby:{63:[9,5,4],62:[8,6,3],90:[7,6,3],91:[6,5,4],93:[6,5,3],57:[8,5,4]},
- Nono:{62:[9,6,3],90:[7,6,3],91:[6,5,4],93:[6,5,3],86:[4,5,2],49:[8,5,2]},
- Luruka:{73:[9,6,4],78:[8,5,2],89:[6,5,3],93:[7,5,3],86:[5,5,2],59:[9,5,4]},
- Metsa:{78:[9,6,2],73:[6,6,3],82:[8,4,4],89:[6,5,3],93:[8,5,3],59:[9,5,4]},
- Anais:{73:[9,6,3],78:[8,6,2],89:[7,5,3],93:[7,5,3],59:[9,5,4]},
- Katalua:{73:[6,5,3],93:[8,5,3],86:[8,5,2],87:[5,4,2],59:[9,5,4]}
+ // Role impact is the Anima's team value at the rank shown (R1 for pulls and farm), relative to the best pick for this character.
+ Maple:{85:[6,5,3],94:[4,5,3],86:[1,5,2],88:[1,6,2],owl:[6,5,4]},
+ Starborn:{owl:[6,5,4],94:[4,6,3],85:[6,5,3],79:[2,2,3],86:[1,5,2]},
+ Mitty:{65:[8,5,3],94:[4,6,3],85:[6,5,3],86:[1,5,2],owl:[6,5,4]},
+ Han:{79:[3,4,3],94:[4,5,3],85:[6,5,3],84:[1,5,2],owl:[6,5,4]},
+ Lan:{74:[1,5,3],85:[4,5,3],94:[2,5,3],93:[7,5,4],86:[1,5,2]},
+ Lily:{70:[3,3,3],85:[6,5,4],94:[4,5,3],86:[1,5,2]},
+ Pengpeng:{64:[4,4,3],85:[6,5,4],94:[4,5,3],79:[2,2,2]},
+ Faridah:{72:[8,6,3],90:[3,6,3],62:[4,3,3],93:[8,5,3],91:[3,4,4],57:[6,4,4]},
+ Cathbelle:{62:[6,6,3],90:[3,6,3],77:[1,5,2],91:[2,5,4],93:[6,5,3],57:[5,5,4]},
+ Abby:{63:[8,5,4],62:[10,6,3],90:[5,6,3],91:[4,5,4],93:[10,5,3],57:[9,5,4]},
+ Nono:{62:[10,6,3],90:[6,6,3],91:[4,5,4],93:[10,5,3],86:[2,5,2],49:[10,5,2]},
+ Luruka:{73:[5,6,4],78:[1,5,2],89:[2,5,3],93:[5,5,3],86:[3,5,2],59:[8,5,4]},
+ Metsa:{78:[2,6,2],73:[6,6,3],82:[4,4,4],89:[2,5,3],93:[10,5,3],59:[10,5,4]},
+ Anais:{82:[4,4,4],73:[5,6,3],78:[1,6,2],89:[2,5,3],93:[8,5,3]},
+ Katalua:{81:[5,4,3],73:[5,5,3],93:[8,5,3],86:[3,5,2],87:[1,4,2]}
 }
 // Purple Anima from pulls (Standard Pulls or Heartbond banners) and from the farm (Resonance Pedestal) are rated at R1.
 // Event, bond story and exploration purples stay at R5.
@@ -2250,6 +2251,19 @@ characterBuilds.Terara[0]='SSR Onslaught Showdown'
 characterBuilds.Terara[1]="SR Hunter's Code"
 characterBuilds.Symphoria[0]='SSR Onslaught Showdown'
 characterBuilds.Symphoria[1]='SR The Wind Speaks of Wishes'
+// A Quiet Day (event, R5) gives +9% party ATK and +9% party DMG. That beats these supports' R1 pulls.
+for(const [n,second] of [['Maple','SSR Owl Call at Night'],['Mitty','SSR Owl Call at Night'],['Han','SSR Owl Call at Night'],['Lily','SR Future Star'],['Pengpeng','SR Future Star'],['Starborn','SSR Owl Call at Night']]){characterBuilds[n][0]='SR A Quiet Day';characterBuilds[n][1]=second}
+// Forest Ball (+10% party DMG, -10% DMG taken) beats Won't Hurt a Bit♪ and Cute Tree Climber at R1.
+characterBuilds.Anais[0]='SSR Forest Ball';characterBuilds.Anais[1]="SR Won't Hurt a Bit♪"
+characterBuilds.Katalua[0]='SSR Forest Ball';characterBuilds.Katalua[1]='SR Cute Tree Climber'
+characterBuilds.Maple[3]='A Quiet Day at R5 gives the biggest team buff. Future Star fits both Skill casts. Prioritize enough energy to use Ult each rotation.'
+characterBuilds.Mitty[3]='A Quiet Day at R5 gives the biggest team buff. Flight Training works well with Morwyn. Consider Owl Call at Night for a high-investment EX team.'
+characterBuilds.Han[3]='A Quiet Day at R5 gives the biggest team buff. Choose energy recovery for consistent Ult casts. Owl Call at Night is an EX team alternative.'
+characterBuilds.Lily[3]='A Quiet Day at R5 gives the biggest team buff. Use this alongside Maple. If no one runs Courage to Break Ranks, Lily can wear it for EX teams.'
+characterBuilds.Pengpeng[3]='A Quiet Day at R5 gives the biggest team buff. Aim for consistent Ult use. Pair the charged attack buff with Peipei.'
+characterBuilds.Starborn[3]='A Quiet Day at R5 gives the biggest team buff. Owl Call at Night fits EX teams. Try Will of the Stars with Ruby. Avoid a second Courage set alongside Maple or Mitty.'
+characterBuilds.Anais[3]='Forest Ball buffs party damage and cuts damage taken. Build HP for healing. Use Honed by Travel if you prefer to buff damage with Skill.'
+characterBuilds.Katalua[3]='Forest Ball buffs party damage and cuts damage taken. Stack DEF for the shield. Keep it active when you swap out.'
 function anima18(n,item){
  const id=anima18Id[item],rank=item.startsWith('SR ')&&!anPull18.has(item)?'R5':'R1'
  const rated=(value,type,why,places=0)=>({value,type,why,places,rank})
@@ -2264,11 +2278,12 @@ function anima18(n,item){
   Morwyn:{67:92,58:100.6},
   Terara:{66:100/1.068}
  }
+ const kEff={Xiaoyu:.49,Terara:.49}
  const toR1={
   Ruby:{88:(1+.09*.75)/(1+.18*.75),66:(1+.15*.75)/(1+.30*.75),80:(1+.16*.75)/(1+.32*.75)},
   Xiaoyu:{75:.766/.806,68:(1+.12*.65)/(1+.24*.65)},
   Morwyn:{67:(1+.135*.7)/(1+.27*.7)},
-  Terara:{66:.968}
+  Terara:{66:(1+.15*.75*kEff.Terara)/(1+.30*.75*kEff.Terara)}
  }[n]?.[id]
  const ratio=published[n]?.[id]
  if(ratio!=null)return toR1?rated(ratio*toR1,'DMG','Published CN R5 result scaled to R1',1):rated(ratio,'DMG','Published CN rotation model',1)
@@ -2281,14 +2296,14 @@ function anima18(n,item){
  // Scale the closest modeled build by the relative change in its passive.
  const atkSwap=1+.18*.75,atkSwap1=1+.09*.75,teamAtk=1+.045*.75,quiet=(1+.09*15/24)**2
  if(n==='Ruby')return est(.9359*({84:1+.07*8/24,91:teamAtk}[id])/atkSwap)
- if(n==='Xiaoyu')return est(.806*({76:1+.20*.6,91:teamAtk,88:atkSwap1}[id])/(1+.10*3*.75))
+ if(n==='Xiaoyu'){const k=kEff.Xiaoyu;return est(.806*(1+k*({76:.20*.6,91:teamAtk-1,88:atkSwap1-1}[id]))/(1+k*.10*3*.75))}
  if(n==='Morwyn')return est(.92*({91:teamAtk,88:atkSwap1,76:1+.20*.15,93:quiet,53:(1+.10*.7)/.94}[id])/(1+.27*.7))
- if(n==='Terara')return est(1/1.068*({68:1+.12*.65,80:1+.032*2*.50,84:1+.07*8/24,91:teamAtk,53:(1+.10*.65)/.94}[id])/(1+.30*.75))
+ if(n==='Terara'){const k=kEff.Terara;if(id==53)return est((1+.10*.65)/(1+.15*.65));return est(1/1.068*(1+k*({68:.12*.65,80:.16*.50,84:.07*8/24,91:teamAtk-1}[id]))/(1+k*.30*.75))}
  if(n==='Symphoria')return est(({68:1+.12*.65,75:1+.05*2*.55,76:1+.2*.5,91:teamAtk,88:atkSwap1,53:(1+.10*.65)/.94}[id])*.94/(1+.15*.65))
  const sh=n==='Shalle'
  const denom=sh?1+.20*.75+.10*.75*.70:1+.25*.20+.20*.70
- const gains={92:1+.128*.40,69:1+.125*(sh?.75:.70),71:1+.172*(sh?.75:.70),88:atkSwap1,93:quiet,90:1,91:teamAtk,56:1+.05*3*.75,52:1+.10*.75}
- return est((item.startsWith('SR ')? .94:1)*gains[id]/denom)
+ const gains={92:1+.128*.40,69:1+.125*(sh?.75:.70),71:1+.172*(sh?.75:.70),88:atkSwap1,93:quiet,90:1,91:teamAtk,56:1+.05*3*.75,52:1+.16*.75}
+ return est((item.startsWith('SR ')? .94:1)*(id==90?1/1.125:1)*gains[id]/denom)
 }
 function animaBadge18(n,item){
  const a=anima18(n,item)
@@ -2298,18 +2313,18 @@ function animaBadge18(n,item){
 function animaNote18(n){
  const tips={
  Ruby:'Personal damage in a short opener. A longer fight can favor Steady Effort.',
- Xiaoyu:'Personal damage estimates from different opening rotations. Heart on Fleeting Paper is 76.6% at R1 in the community model. At R5 it ranged from 78.1% to 80.6% in two personal tests, and a team test reached 87.4%.',
+ Xiaoyu:'Personal damage estimates from different opening rotations. Heart on Fleeting Paper is 76.6% at R1 in the community model. The R1 to R5 gap in that model shows passives deliver about half their listed value, so other estimates use the same discount. At R5 it ranged from 78.1% to 80.6% in two personal tests, and a team test reached 87.4%.',
  Morwyn:'Team damage with Mitty and Starborn. Onslaught Showdown reached 100.6% in one opener and 95.8% in a different setup. Kitchen Secrets is the signature reference.',
- Terara:'Team damage with Han Youyou and Starborn. Onslaught Showdown R1 scored 106.8 against Hunter’s Code R5 at 100. Here the stronger pick is the reference.',
+ Terara:'Team damage with Han Youyou and Starborn. Onslaught Showdown R1 scored 106.8 against Hunter’s Code R5 at 100. Here the stronger pick is the reference. Other estimates count passives at about half their listed value, as in Xiaoyu’s published tests. Can’t Wait is compared with Onslaught Showdown directly.',
  Chiyo:'Personal damage with Starborn and Luruka. Garden uses the R1 model below. Curious Spirit Market assumes three active stacks during 75% of damage and a level 70 stat estimate.',
- Shalle:'Charged attacks account for 75% of damage. Firepower Boost helps break speed but gets no extra direct damage credit.',
+ Shalle:'Charged attacks account for 75% of damage. Firepower Boost helps break speed but gets no extra direct damage credit. Its Break Value stat also adds no damage.',
  Peipei:'Assumes 70% charged damage, 40% Earth and 20% Light. These categories overlap.',
  Symphoria:'Assumes 65% EX damage, three marks for Onslaught Showdown and full stacks on The Wind Speaks of Wishes. The estimated gap is about 1%. Use the purple option if you struggle to keep marks.'
  }
  const util=utility18[n]
  return `<details class=anExplain><summary>${util?'How usefulness is scored':'What the damage % means'}</summary>
  <p>${characterBuilds[n][0].replace(/^SSR? /,'')} ${characterBuilds[n][0].startsWith('SR ')&&!anPull18.has(characterBuilds[n][0])?'R5':'R1'} is 100%. Gold Anima and purple Anima from pulls (including Heartbond banners) or the farm are rated at R1. Purple Anima from events, exploration or bond stories are rated at R5.</p>
- ${util?`<p>Utility is an editorial rating for this role. It does not predict damage or healing. The recommended pick sets the benchmark. Alternatives earn up to 10 points for their role, 6 for ease of activation and 4 for buff coverage.</p>
+ ${util?`<p>Utility is a rating for this role. It does not predict exact damage or healing. The strongest pick is 100%. Role points (up to 10) compare each Anima’s team buff, break or healing at the rank shown with that pick. Ease of activation adds up to 6 and buff coverage up to 4.</p>
  <div class=anRubric>${Object.entries(utility18[n]).map(([key,scores])=>`<div><span>${(srGear.names[key]||outfit.an[key]||'SSR Owl Call at Night').replace(/^SSR? /,'')}</span><b>${scores.join(' + ')}</b></div>`).join('')}</div>`:`<p>${tips[n]}</p>
  <p>${['Ruby','Xiaoyu','Morwyn','Terara'].includes(n)?'DMG uses '+link(gWiki+'community/damage/','CN damage models')+'. ':''}Est. DMG uses the wiki’s rotation assumptions. ${n==='Chiyo'?'':'These rough comparisons scale an opener by passive strength and assumed uptime. Generic swaps use 75% ATK buff coverage and a 6% purple stat penalty when crossing rarities. R1 purples use half the R5 passive with the same uptime. Individual secondary stats and extra breaks can change the order.'}</p>`}</details>`
 }
