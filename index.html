@@ -77,6 +77,13 @@
 .anCarry td:first-child{color:#eef1f8;font-weight:600;white-space:normal;min-width:120px}
 .anCarry td small{color:#9aa3b8;font-size:11px;font-weight:700;margin-left:3px}
 .anCarry td.anTop{color:#ffda87}
+
+.anWord>b{font-size:16px}
+.anPct.wBest>b,.anCarry td.wBest{color:#ffda87}
+.anPct.wGreat>b,.anCarry td.wGreat{color:#8bd5ff}
+.anPct.wGood>b,.anCarry td.wGood{color:#9fe3b4}
+.anPct.wSituational>b,.anCarry td.wSituational{color:#c1cadb}
+.anPct.wWeak>b,.anCarry td.wWeak{color:#8a93a8}
 </style><style>
 #guideTabs{display:flex;gap:4px;padding:0 8px;background:#252936;margin:0 0 15px;scroll-margin-top:86px}
 #guideTabs a{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 18px;color:#ccd3e2;font-size:16px;font-weight:650;border-bottom:3px solid transparent}
@@ -2246,7 +2253,7 @@ const utility18={
  Faridah:{72:[8,6,3],90:[3,6,3],62:[4,3,3],93:[8,5,3],91:[3,4,4],57:[6,4,4]},
  Cathbelle:{62:[6,6,3],90:[3,6,3],77:[1,5,2],91:[2,5,4],93:[6,5,3],57:[5,5,4]},
  Abby:{63:[8,5,4],62:[10,6,3],90:[5,6,3],91:[4,5,4],93:[10,5,3],57:[9,5,4]},
- Nono:{62:[10,6,3],90:[6,6,3],91:[4,5,4],93:[10,5,3],86:[2,5,2],49:[10,5,2]},
+ Nono:{57:[7,5,4],62:[10,6,3],90:[6,6,3],91:[4,5,4],93:[10,5,3],86:[2,5,2],49:[10,5,2]},
  Luruka:{73:[5,6,4],78:[1,5,2],89:[2,5,3],93:[5,5,3],86:[3,5,2],59:[8,5,4]},
  Metsa:{78:[2,6,2],73:[6,6,3],82:[4,4,4],89:[2,5,3],93:[10,5,3],59:[10,5,4]},
  Anais:{82:[4,4,4],73:[5,6,3],78:[1,6,2],89:[2,5,3],93:[8,5,3]},
@@ -2265,6 +2272,8 @@ characterBuilds.Symphoria[1]='SR The Wind Speaks of Wishes'
 for(const [n,second] of [['Maple','SSR Owl Call at Night'],['Mitty','SSR Owl Call at Night'],['Han','SSR Owl Call at Night'],['Lily','SR Future Star'],['Pengpeng','SR Future Star'],['Starborn','SSR Owl Call at Night']]){characterBuilds[n][0]='SR A Quiet Day';characterBuilds[n][1]=second}
 // Forest Ball (+10% party DMG, -10% DMG taken) beats Won't Hurt a Bit♪ and Cute Tree Climber at R1.
 characterBuilds.Anais[0]='SSR Forest Ball';characterBuilds.Anais[1]="SR Won't Hurt a Bit♪"
+characterBuilds.Nono[0]='SR Knowledge Is Power';characterBuilds.Nono[1]='SSR King of Destruction'
+characterBuilds.Nono[3]='Knowledge Is Power gives the most break and keeps going after every charged attack. '+characterBuilds.Nono[3]
 characterBuilds.Katalua[0]='SSR Forest Ball';characterBuilds.Katalua[1]='SR Cute Tree Climber'
 characterBuilds.Maple[3]='A Quiet Day at R5 gives the biggest team buff. Future Star fits both Skill casts. Prioritize enough energy to use Ult each rotation.'
 characterBuilds.Mitty[3]='A Quiet Day at R5 gives the biggest team buff. Flight Training works well with Morwyn. Consider Owl Call at Night for a high-investment EX team.'
@@ -2279,8 +2288,8 @@ function anima18(n,item){
  const rated=(value,type,why,places=0)=>({value,type,why,places,rank})
  if(item===characterBuilds[n][0])return rated(100,'Base','Comparison baseline')
  if(utility18[n]){
-  const [role,ease,time]=utility18[n][id]
-  return rated(5*(role+ease+time),'Utility',`Role ${role}/10 · Activation ${ease}/6 · Coverage ${time}/4`)
+  const base=avgScore18(n,characterBuilds[n][0]),v=base>0?100*avgScore18(n,item)/base:50
+  return rated(v,'Utility',`About ${Math.round(v)}% of the team help from ${characterBuilds[n][0].replace(/^S?SR /,'')}`)
  }
  const published={
   Ruby:{88:93.59,66:88.09,80:87.22,52:98.48,54:98.48},
@@ -2315,8 +2324,10 @@ function anima18(n,item){
  const gains={92:1+.128*.40,69:1+.125*(sh?.75:.70),71:1+.172*(sh?.75:.70),88:atkSwap1,93:quiet,90:1,91:teamAtk,56:1+.05*3*.75,52:1+.16*.75}
  return est((item.startsWith('SR ')? .94:1)*(id==90?1/1.125:1)*gains[id]/denom)
 }
+const word18=v=>v>=95?'Best':v>=75?'Great':v>=50?'Good':v>=25?'Situational':'Weak'
 function animaBadge18(n,item){
  const a=anima18(n,item)
+ if(utility18[n]){const w=word18(a.value);return `<span class="anPct anWord w${w} ${a.type==='Base'?'anBase':''}" title="${a.why}"><b>${w}</b><span>${a.rank}</span></span>`}
  const pct=a.value.toFixed(a.places).replace(/\.0$/,'')+'%'
  return `<span class="anPct ${a.type==='Base'?'anBase':''}" title="${a.why}"><b>${pct}</b><span>${a.rank} · ${a.type}</span></span>`
 }
@@ -2333,9 +2344,9 @@ function animaNote18(n){
  }
  const util=utility18[n]
  return `<details class=anExplain><summary>${util?'How usefulness is scored':'What the damage % means'}</summary>
- <p>${characterBuilds[n][0].replace(/^SSR? /,'')} ${characterBuilds[n][0].startsWith('SR ')&&!anPull18.has(characterBuilds[n][0])?'R5':'R1'} is 100%. Gold Anima and purple Anima from pulls (including Heartbond banners) or the farm are rated at R1. Purple Anima from events, exploration or bond stories are rated at R5.</p>
- ${util?`<p>Utility is a rating for this role. It does not predict exact damage or healing. The strongest pick is 100%. Role points (up to 10) compare each Anima’s team buff, break or healing at the rank shown with that pick. Ease of activation adds up to 6 and buff coverage up to 4.</p>
- <div class=anRubric>${Object.entries(utility18[n]).map(([key,scores])=>`<div><span>${(srGear.names[key]||outfit.an[key]||'SSR Owl Call at Night').replace(/^SSR? /,'')}</span><b>${scores.join(' + ')}</b></div>`).join('')}</div>`:`<p>${tips[n]}</p>
+ <p>${util?'':characterBuilds[n][0].replace(/^SSR? /,'')+' '+(characterBuilds[n][0].startsWith('SR ')&&!anPull18.has(characterBuilds[n][0])?'R5':'R1')+' is 100%. '}Gold Anima and purple Anima from pulls (including Heartbond banners) or the farm are rated at R1. Purple Anima from events, exploration or bond stories are rated at R5.</p>
+ ${util?`<p>Words compare how much each Anima helps the team with ${characterBuilds[n][0].replace(/^S?SR /,'')} as the reference. <b>Best</b> is 95% or more of it, <b>Great</b> 75%, <b>Good</b> 50%, <b>Situational</b> 25%, and <b>Weak</b> is below that.</p>
+ <p>Damage buffs and break count most. Extra Ult charge counts for about a third, and healing and shields count for less. Uptimes use each buff’s real duration and the wearer’s skill cooldowns, and buffs that need a certain element only count when the wearer can make it.</p>`:`<p>${tips[n]}</p>
  <p>${['Ruby','Xiaoyu','Morwyn','Terara'].includes(n)?'DMG uses '+link(gWiki+'community/damage/','CN damage models')+'. ':''}Est. DMG uses the wiki’s rotation assumptions. ${n==='Chiyo'?'':'These rough comparisons scale an opener by passive strength and assumed uptime. Generic swaps use 75% ATK buff coverage and a 6% purple stat penalty when crossing rarities. R1 purples use half the R5 passive with the same uptime. Individual secondary stats and extra breaks can change the order.'}</p>`}</details>`
 }
 
@@ -2346,25 +2357,54 @@ const carryProf18={
  Symphoria:{ex:.65,el:{wind:1},ch:.25,cr:.5},Chiyo:{ex:.30,el:{dark:1},ch:.20,cr:.65}
 }
 // t = team damage gain for this carry (%), b = Break Efficiency (%), s = healing or shield (% Max HP), e = Star Apex Charge
-const fx18=(name,c)=>{
+// Uptimes come from Ennead buff durations and skill cooldowns. A rotation is 24s: the Star Echo cooldown of most supports.
+// Supports are on field about 6s per rotation, use Ult once per rotation and trigger Starflash once (on swap).
+const ROT18=24,el18={Abby:['water','wood'],Anais:['light','earth'],Cathbelle:['lightning','dark'],Faridah:['wind','lightning'],Han:['fire','wood'],Katalua:['earth','fire'],Lan:['ice','dark'],Lily:['wind'],Luruka:['water','ice'],Maple:['light','wood'],Metsa:['wood','wind'],Mitty:['lightning'],Nono:['earth'],Pengpeng:['fire','earth'],Starborn:[]}
+const fx18=(name,c,n)=>{
  const crv=x=>x/(1+c.cr),cdv=x=>c.cr*x/(1+c.cr),el=k=>c.el[k]||0
+ // Does the wearer make this mark? Starborn copies the carry's element.
+ const has=k=>n==='Starborn'?el(k)>0:(el18[n]||[]).includes(k),up=d=>Math.min(1,d/ROT18)
  return ({
-  'A Quiet Day':{t:(1.09*1.09-1)*100*15/24},'Future Star':{t:10.8*15/24},'Will of the Stars':{e:3.2},
-  'Owl Call at Night':{t:crv(15)*c.ex*.9},'Time for Farmwork':{s:6.5},'Back and Forth!':{t:.5},
-  'Runaway Clockwork Kite':{t:7*c.ex*(el('fire')?.9:.4)},'Star Seeds':{t:.5},'Flight Training':{t:14*.7*el('lightning')},
-  'Sweet Time':{t:10*16/24*.6},'Secrets of Kung Fu':{t:9*12/24},'Lurker in the Dark':{t:6*c.ex*.5*.6},
-  'Dream of a Thousand Cycles':{t:22*.8},'Knowledge Is Power':{b:10},'Time for a Nibble':{b:6},'Firepower Boost':{b:4},
-  'Homecoming':{b:10.2},"A Maid's Rest":{t:.5},'Almost Feast Time':{t:4.5*.9},'King of Destruction':{t:15*.6},
-  'Energy Refill':{t:14*c.ch*.8,b:3.15},'Clean Every Corner!':{t:crv(12)*.8,b:8.1},'Under Blue Skies':{t:10*.8,b:6},
-  'A Basketful of Herbs':{t:cdv(12)*15/24,s:6},'A Dappled Gaze':{t:9*8/24*.7},"Dur's Know-How":{e:1.6},
-  "Won't Hurt a Bit♪":{t:10*20/24*.7},'Forest Ball':{t:9,s:10},'Call of the Spirits':{t:11.7,s:13},
-  'New Life':{t:18*20/24*.8},'Cute Tree Climber':{t:10*20/24*.8},'Weaving Warmth':{s:2}
+  'A Quiet Day':{t:(1.09*1.09-1)*100*up(15)},
+  'Future Star':{t:(n==='Maple'?2:1)*5.4*up(15)},
+  'Will of the Stars':{e:3.2*4},
+  'Owl Call at Night':{t:crv(15)*c.ex*.95},
+  'Time for Farmwork':{s:6.5},'Back and Forth!':{t:.5},'Star Seeds':{t:.5},"A Maid's Rest":{t:.5},
+  'Runaway Clockwork Kite':{t:has('fire')?7*c.ex*.95:0},
+  'Flight Training':{t:has('lightning')?2.8*4*up(18)*el('lightning'):0},
+  'Sweet Time':{t:has('wind')?10*up(16)*.5:0},
+  'Secrets of Kung Fu':{t:has('earth')?9*Math.min(1,12/20)*.6:0},
+  'Lurker in the Dark':{t:has('ice')?6*c.ex*up(18):0},
+  'Dream of a Thousand Cycles':{t:has('dark')?22*.65:0},
+  'Almost Feast Time':{t:4.5*.95},
+  'King of Destruction':{t:15*.5},
+  'Knowledge Is Power':{b:12*.9},
+  'Time for a Nibble':{b:has('water')||has('wood')?15*.8:0},
+  'Firepower Boost':{b:6*.9},
+  'Homecoming':{b:17*.7*.7},
+  'Energy Refill':{t:has('water')||has('wood')?14*c.ch*.95:0,b:18*.75*.6},
+  'Clean Every Corner!':{t:has('lightning')||has('dark')?crv(12)*.9:0,b:9*.95},
+  'Under Blue Skies':{t:has('wind')?10*.9:0,b:20*.8},
+  'A Basketful of Herbs':{t:cdv(12)*up(15),s:6},
+  'A Dappled Gaze':{t:9*.5},
+  "Dur's Know-How":{e:1.6*2},
+  "Won't Hurt a Bit♪":{t:10*up(20)},
+  'Forest Ball':{t:10*.95,s:10*.95},
+  'Call of the Spirits':{t:13*.95,s:13},
+  'New Life':{t:has('wood')||has('wind')?18*up(20)*.9:0},
+  'Cute Tree Climber':{t:10*up(20)},
+  'Weaving Warmth':{s:2}
  })[name]||{}
 }
 const carryRole18=n=>['Faridah','Cathbelle','Abby','Nono'].includes(n)?'break':['Luruka','Metsa','Anais','Katalua'].includes(n)?'heal':'sup'
+// Damage buffs and break count in full. Extra Ult charge counts at about a third, since it only helps when it adds an Ult. Healing and shields count at a tenth (supports, breakers) or a fifth (healers).
 function carryScore18(n,item,carry){
- const {t=0,b=0,s=0,e=0}=fx18(item.replace(/^S?SR /,''),carryProf18[carry]),r=carryRole18(n)
- return r==='break'?b+.8*t+.2*s:r==='heal'?t+.5*s+1.5*e:t+1.2*e+.2*s
+ const {t=0,b=0,s=0,e=0}=fx18(item.replace(/^S?SR /,''),carryProf18[carry],n),r=carryRole18(n)
+ return r==='break'?b+t+.1*s:r==='heal'?t+.2*s+.35*e:t+.35*e+.1*s
+}
+function avgScore18(n,item){
+ const cs=carryPartners18(n),list=cs.length?cs:Object.keys(carryProf18)
+ return list.reduce((a,c)=>a+carryScore18(n,item,c),0)/list.length
 }
 function carryPartners18(n){
  const cnt={},add=arr=>{const c=arr.find(x=>carryProf18[x]);if(c&&arr.includes(n))cnt[c]=(cnt[c]||0)+1}
@@ -2380,9 +2420,9 @@ function carryTable18(n){
  const rows=items.map(i=>({i,v:carries.map(c=>best[c]?Math.round(100*carryScore18(n,i,c)/best[c]):0)})).sort((a,b)=>b.v.reduce((x,y)=>x+y)-a.v.reduce((x,y)=>x+y))
  if(Math.max(...rows.map(r=>Math.max(...r.v)-Math.min(...r.v)))<5)return ''
  return `<details class=anCarry open><summary>Team buff by carry</summary>
- <p>Some buffs help one carry more than another. Each column is a carry ${show(n)} often teams with. 100% is the strongest buff for that carry. This compares buff strength only. The list above also counts how easy each Anima is to activate.</p>
+ <p>Some buffs help one carry more than another. Each column is a carry ${show(n)} often teams with, rated against the strongest buff for that carry.</p>
  <div class=anCarryWrap><table><thead><tr><th>Anima</th>${carries.map(c=>'<th>'+show(c).split(' ').pop()+'</th>').join('')}</tr></thead><tbody>
- ${rows.map(({i,v})=>`<tr><td>${i.replace(/^S?SR /,'')} <small>${anima18(n,i).rank}</small></td>${v.map(x=>`<td class="${x===100?'anTop':''}">${x}%</td>`).join('')}</tr>`).join('')}
+ ${rows.map(({i,v})=>`<tr><td>${i.replace(/^S?SR /,'')} <small>${anima18(n,i).rank}</small></td>${v.map(x=>`<td class="w${word18(x)}">${word18(x)}</td>`).join('')}</tr>`).join('')}
  </tbody></table></div>
  <p class=muted>EX Power and EX CRIT buffs count each carry’s share of EX damage. Element buffs only count damage of that element. Charged-attack buffs count each carry’s charged share. ${carryRole18(n)==='break'?'Break Efficiency is the same for every carry, so only team buffs change between columns.':carryRole18(n)==='heal'?'Healing counts the same for every carry, so only buffs change between columns.':'Energy and shields count the same for every carry.'}</p></details>`
 }
