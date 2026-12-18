@@ -54,6 +54,19 @@
 .enneadPick span span{color:#c8d7e6;font-size:15px}
 .enneadPick b{font-size:14px;white-space:nowrap}
 @media(max-width:700px){.sfHome a.enneadPick{grid-template-columns:1fr;gap:8px;padding:14px}.enneadPick svg{display:none}.enneadPick strong{font-size:17px}}
+
+.sfHome a.abyTimer{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:16px 20px;border:1px solid #4a4536;border-left:4px solid #ffc75a;border-radius:5px;background:linear-gradient(110deg,#3a3122,#222733);color:#ffda87;margin:14px 0;line-height:1.45;text-decoration:none}
+.sfHome a.abyTimer:is(:hover,:focus-visible){border-color:#ffd47a;background:#41372a}
+.abyTimer small{display:block;color:#ffda87;font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:1.1px}
+.abyTimer strong{display:block;color:white;font-size:19px;margin:2px 0}
+.abyTimer .abyWhen{display:block;color:#d9d3c4;font-size:15px}
+.abyTimer .abyWhen em{font-style:normal;color:#a9a493;font-size:13px}
+.abyClock{display:flex;gap:8px}
+.abyClock span{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:7px 6px;background:#1b1c21;border:1px solid #4a4536;border-radius:4px}
+.abyClock b{color:white;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;font-weight:750}
+.abyClock i{font-style:normal;color:#ffda87;font-size:11px;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.abyTimer.abyDone .abyClock{display:none}
+@media(max-width:700px){.sfHome a.abyTimer{grid-template-columns:1fr;gap:10px;padding:14px}.abyTimer>svg{display:none}.abyTimer strong{font-size:17px}.abyClock span{flex:1;min-width:0}.abyClock b{font-size:21px}}
 </style><style>
 #guideTabs{display:flex;gap:4px;padding:0 8px;background:#252936;margin:0 0 15px;scroll-margin-top:86px}
 #guideTabs a{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 18px;color:#ccd3e2;font-size:16px;font-weight:650;border-bottom:3px solid transparent}
@@ -482,8 +495,33 @@ icons[13]=('M3 10L12 3L21 10V21H15V14H9V21H3Z')
 titles.push('Home')
 const tileArt=['tushan-xiaoyu','73','metsa','starborn','maple','faridah','ruby','shalle','morwyn','mitty']
 const blurbs=['32 calculated teams · Tuning planner','40 Kibo · Aptitudes and factors','','CN and JP sources','Your bookmarked lineups','Floor guides and clear records','Teammates, Kibo and two-team splits','Floor 7 tiers by role and Anima','Tuning milestones by character','Teams, builds, rotations and upgrades']
+// Rotating Abyss (潮汐の円環) cycle end. The JP wiki lists "2026/12/22予定" without a time;
+// 04:59 JST is the game's usual cutoff. Update ABYSS_END when the next cycle is announced.
+const ABYSS_END=Date.parse('2026-12-22T04:59:00+09:00')
+let abyssTick=0
+function abyssWhen(){
+ const f=(o,tz)=>new Intl.DateTimeFormat('en-US',Object.assign({weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'},tz?{timeZone:tz}:{})).format(ABYSS_END)
+ return f({},'Asia/Tokyo')+' JST <em>· '+f({})+' your time</em>'
+}
+function abyssTimer(){
+ clearInterval(abyssTick)
+ abyssTick=setInterval(abyssUpdate,1000)
+ setTimeout(abyssUpdate)
+ return `<a class="abyTimer" id="abyTimer" href="#abyss">
+<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5V5"/></svg>
+<span><small id="abyLabel">Abyss · Current cycle ends in</small><strong>Rotating Abyss · Cycle 1</strong><span class="abyWhen">${abyssWhen()}</span></span>
+<span class="abyClock" role="timer" aria-live="off">${['Days','Hrs','Min','Sec'].map(u=>'<span><b>--</b><i>'+u+'</i></span>').join('')}</span></a>`
+}
+function abyssUpdate(){
+ const box=document.getElementById('abyTimer')
+ if(!box){clearInterval(abyssTick);return}
+ let left=Math.max(0,Math.floor((ABYSS_END-Date.now())/1000))
+ if(!left){box.classList.add('abyDone');box.querySelector('#abyLabel').textContent='Abyss · Cycle 1 has ended';box.querySelector('strong').textContent='A new rotating Abyss cycle is starting';clearInterval(abyssTick);return}
+ const parts=[Math.floor(left/86400),Math.floor(left%86400/3600),Math.floor(left%3600/60),left%60]
+ box.querySelectorAll('.abyClock b').forEach((b,i)=>{const v=i?String(parts[i]).padStart(2,'0'):String(parts[i]);if(b.textContent!==v)b.textContent=v})
+}
 function portal(){
-return '<div class="sfHome"><h2>Guides</h2>'+new17(10)+`<a class="enneadPick" href="https://promilia.ennead.cc/" target="_blank" rel="noopener noreferrer">
+return '<div class="sfHome"><h2>Guides</h2>'+new17(10)+abyssTimer()+`<a class="enneadPick" href="https://promilia.ennead.cc/" target="_blank" rel="noopener noreferrer">
 <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg>
 <span><small>Recommended resource</small><strong>Ennead · Azur Promilia Wiki</strong><span>Look up character skills, compare Anima and gear, or find Kibo on the habitat map.</span></span>
 <b>Visit Ennead ↗</b></a>`+[['Tier lists & teams',[0,7,1,6]],['Character progression',[9]],['Endgame',[5]],['Resources',[4,3]]].map(([name,ids])=>'<h3>'+name+'</h3><div class="sfTiles">'+ids.map(i=>'<a href="#'+pages[i]+'"><span class="sfTileArt">'+img(tileArt[i])+'</span><span><b>'+titles[i]+'</b><small>'+blurbs[i]+'</small></span>'+ic(menuIcons[i])+'</a>').join('')+'</div>').join('')+'</div>'}
