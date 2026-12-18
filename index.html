@@ -67,6 +67,16 @@
 .abyClock i{font-style:normal;color:#ffda87;font-size:11px;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
 .abyTimer.abyDone .abyClock{display:none}
 @media(max-width:700px){.sfHome a.abyTimer{grid-template-columns:1fr;gap:10px;padding:14px}.abyTimer>svg{display:none}.abyTimer strong{font-size:17px}.abyClock span{flex:1;min-width:0}.abyClock b{font-size:21px}}
+
+.anCarry p{font-size:14px;line-height:1.5}
+.anCarryWrap{overflow-x:auto;margin:8px 0}
+.anCarry table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.anCarry th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#c1cadb;font-weight:750;text-align:right;padding:6px 8px;border-bottom:1px solid #394256;white-space:nowrap}
+.anCarry th:first-child,.anCarry td:first-child{text-align:left;padding-left:0}
+.anCarry td{padding:7px 8px;border-bottom:1px solid #30354a;text-align:right;color:#8bd5ff;font-weight:700;white-space:nowrap}
+.anCarry td:first-child{color:#eef1f8;font-weight:600;white-space:normal;min-width:120px}
+.anCarry td small{color:#9aa3b8;font-size:11px;font-weight:700;margin-left:3px}
+.anCarry td.anTop{color:#ffda87}
 </style><style>
 #guideTabs{display:flex;gap:4px;padding:0 8px;background:#252936;margin:0 0 15px;scroll-margin-top:86px}
 #guideTabs a{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 18px;color:#ccd3e2;font-size:16px;font-weight:650;border-bottom:3px solid transparent}
@@ -1558,7 +1568,7 @@ function characterOverview(n){
  '<div class=charGrid><section><h3>How to play</h3><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></section>'+
  '<section>'+(chi?chAllies():'<div class=teamHead><h3>Recommended team</h3>'+badge(t.t)+'</div><div class=allies>'+t.c.map(card).join('')+'</div><a href="#team-tier-list/'+t.i+'">Full team guide</a> · <a href="#characters/'+slug(n)+'/tuning">'+show(n)+' Tuning</a>'+
  (others.length?'<details><summary>Other teams ('+others.length+')</summary><div>'+others.map(teamRow).join('')+'</div></details>':''))+'</section>'+
- '<section class=animaBox>'+(chi?chAnimas(artRow):animaPanel(n,best,second,artRow))+animaNote18(n)+'</section>'+
+ '<section class=animaBox>'+(chi?chAnimas(artRow):animaPanel(n,best,second,artRow))+carryTable18(n)+animaNote18(n)+'</section>'+
  '<section class=gearBox>'+weaponPanel(n)+'<div class=moreLabel>4-piece set</div><h3>'+gear+'</h3>'+gearTiles(n)+'<p>'+(chi?'Legendary +15 stats shown. Two pieces grant 8% CRIT Rate. Four pieces add 3.5% CRIT DMG per critical hit for 15 seconds, up to ten stacks.':effect)+'</p>'+(slotNotes[n]?'<small>'+slotNotes[n]+'</small>':'')+'</section></div>'+
  '<div class=buildTip><strong>Build tip</strong> &nbsp;'+tip+'</div>'+
  (chi?chEquipment()+chSources():filmNote(n)+'<div class=buildSources>Build picks for the featured team · '+link('https://game8.jp/azurpromilia/'+dupes[n].at(-1),'Game8 JP')+' · '+link(gWiki+'community/builds/','CN builds')+' · '+link(gEN+'anima','Anima')+' · '+link(gEN+'gear','Gear')+'</div>')
@@ -2327,6 +2337,54 @@ function animaNote18(n){
  ${util?`<p>Utility is a rating for this role. It does not predict exact damage or healing. The strongest pick is 100%. Role points (up to 10) compare each Anima’s team buff, break or healing at the rank shown with that pick. Ease of activation adds up to 6 and buff coverage up to 4.</p>
  <div class=anRubric>${Object.entries(utility18[n]).map(([key,scores])=>`<div><span>${(srGear.names[key]||outfit.an[key]||'SSR Owl Call at Night').replace(/^SSR? /,'')}</span><b>${scores.join(' + ')}</b></div>`).join('')}</div>`:`<p>${tips[n]}</p>
  <p>${['Ruby','Xiaoyu','Morwyn','Terara'].includes(n)?'DMG uses '+link(gWiki+'community/damage/','CN damage models')+'. ':''}Est. DMG uses the wiki’s rotation assumptions. ${n==='Chiyo'?'':'These rough comparisons scale an opener by passive strength and assumed uptime. Generic swaps use 75% ATK buff coverage and a 6% purple stat penalty when crossing rarities. R1 purples use half the R5 passive with the same uptime. Individual secondary stats and extra breaks can change the order.'}</p>`}</details>`
+}
+
+// Per-carry usefulness. Each carry has its own EX share, element mix, charged-attack share and CRIT Rate.
+const carryProf18={
+ Ruby:{ex:.30,el:{fire:1},ch:.10,cr:.5},Xiaoyu:{ex:.65,el:{wind:1},ch:.20,cr:.5},Morwyn:{ex:.50,el:{lightning:.85,wind:.15},ch:.15,cr:.5},
+ Shalle:{ex:.30,el:{water:.6,light:.4},ch:.75,cr:.5},Peipei:{ex:.30,el:{earth:.4,light:.2},ch:.70,cr:.5},Terara:{ex:.65,el:{fire:.75,wind:.25},ch:.15,cr:.5},
+ Symphoria:{ex:.65,el:{wind:1},ch:.25,cr:.5},Chiyo:{ex:.30,el:{dark:1},ch:.20,cr:.65}
+}
+// t = team damage gain for this carry (%), b = Break Efficiency (%), s = healing or shield (% Max HP), e = Star Apex Charge
+const fx18=(name,c)=>{
+ const crv=x=>x/(1+c.cr),cdv=x=>c.cr*x/(1+c.cr),el=k=>c.el[k]||0
+ return ({
+  'A Quiet Day':{t:(1.09*1.09-1)*100*15/24},'Future Star':{t:10.8*15/24},'Will of the Stars':{e:3.2},
+  'Owl Call at Night':{t:crv(15)*c.ex*.9},'Time for Farmwork':{s:6.5},'Back and Forth!':{t:.5},
+  'Runaway Clockwork Kite':{t:7*c.ex*(el('fire')?.9:.4)},'Star Seeds':{t:.5},'Flight Training':{t:14*.7*el('lightning')},
+  'Sweet Time':{t:10*16/24*.6},'Secrets of Kung Fu':{t:9*12/24},'Lurker in the Dark':{t:6*c.ex*.5*.6},
+  'Dream of a Thousand Cycles':{t:22*.8},'Knowledge Is Power':{b:10},'Time for a Nibble':{b:6},'Firepower Boost':{b:4},
+  'Homecoming':{b:10.2},"A Maid's Rest":{t:.5},'Almost Feast Time':{t:4.5*.9},'King of Destruction':{t:15*.6},
+  'Energy Refill':{t:14*c.ch*.8,b:3.15},'Clean Every Corner!':{t:crv(12)*.8,b:8.1},'Under Blue Skies':{t:10*.8,b:6},
+  'A Basketful of Herbs':{t:cdv(12)*15/24,s:6},'A Dappled Gaze':{t:9*8/24*.7},"Dur's Know-How":{e:1.6},
+  "Won't Hurt a Bit♪":{t:10*20/24*.7},'Forest Ball':{t:9,s:10},'Call of the Spirits':{t:11.7,s:13},
+  'New Life':{t:18*20/24*.8},'Cute Tree Climber':{t:10*20/24*.8},'Weaving Warmth':{s:2}
+ })[name]||{}
+}
+const carryRole18=n=>['Faridah','Cathbelle','Abby','Nono'].includes(n)?'break':['Luruka','Metsa','Anais','Katalua'].includes(n)?'heal':'sup'
+function carryScore18(n,item,carry){
+ const {t=0,b=0,s=0,e=0}=fx18(item.replace(/^S?SR /,''),carryProf18[carry]),r=carryRole18(n)
+ return r==='break'?b+.8*t+.2*s:r==='heal'?t+.5*s+1.5*e:t+1.2*e+.2*s
+}
+function carryPartners18(n){
+ const cnt={},add=arr=>{const c=arr.find(x=>carryProf18[x]);if(c&&arr.includes(n))cnt[c]=(cnt[c]||0)+1}
+ teams.forEach(t=>add(t.c));if(typeof chSets!=='undefined')chSets.forEach(x=>add(x[0].split(' ')))
+ return Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,4)
+}
+function carryTable18(n){
+ if(!utility18[n])return ''
+ const carries=carryPartners18(n)
+ if(carries.length<2)return ''
+ const items=[...new Set([characterBuilds[n][0],characterBuilds[n][1],...srGear.sr[n].map(x=>srGear.names[x]),...(outfit.extra[n]||[]).map(x=>outfit.an[x])])]
+ const best=Object.fromEntries(carries.map(c=>[c,Math.max(...items.map(i=>carryScore18(n,i,c)))]))
+ const rows=items.map(i=>({i,v:carries.map(c=>best[c]?Math.round(100*carryScore18(n,i,c)/best[c]):0)})).sort((a,b)=>b.v.reduce((x,y)=>x+y)-a.v.reduce((x,y)=>x+y))
+ if(Math.max(...rows.map(r=>Math.max(...r.v)-Math.min(...r.v)))<5)return ''
+ return `<details class=anCarry open><summary>Team buff by carry</summary>
+ <p>Some buffs help one carry more than another. Each column is a carry ${show(n)} often teams with. 100% is the strongest buff for that carry. This compares buff strength only. The list above also counts how easy each Anima is to activate.</p>
+ <div class=anCarryWrap><table><thead><tr><th>Anima</th>${carries.map(c=>'<th>'+show(c).split(' ').pop()+'</th>').join('')}</tr></thead><tbody>
+ ${rows.map(({i,v})=>`<tr><td>${i.replace(/^S?SR /,'')} <small>${anima18(n,i).rank}</small></td>${v.map(x=>`<td class="${x===100?'anTop':''}">${x}%</td>`).join('')}</tr>`).join('')}
+ </tbody></table></div>
+ <p class=muted>EX Power and EX CRIT buffs count each carry’s share of EX damage. Element buffs only count damage of that element. Charged-attack buffs count each carry’s charged share. ${carryRole18(n)==='break'?'Break Efficiency is the same for every carry, so only team buffs change between columns.':carryRole18(n)==='heal'?'Healing counts the same for every carry, so only buffs change between columns.':'Energy and shields count the same for every carry.'}</p></details>`
 }
 
 route()
