@@ -963,8 +963,8 @@ function filmNote(n){
  let body=''
  if(n==='Ruby'){
  body='<h3>Which purple Anima wins the opener?</h3><p>Back and Forth! led the three SR cards tested. Swap Ruby in just before her burst to use its 15-second ATK buff. Operation Prank is still a practical fallback for repeated normal hits.</p>'+
- [['Moonlit Rites · SSR R1',100],['Back and Forth! · SR R5',93.59],["Hunter’s Code · SR R5",88.09],['Operation Prank · SR R5',87.22]].map(([x,v])=>'<div class=filmBar><span>'+x+'</span><strong>'+v.toFixed(2)+'%</strong><i style="width:'+v+'%"></i></div>').join('')+
- '<p>One 30-second model with two mark types and 11 rounds of attacks. R5 means a fully refined Anima. These percentages compare damage to Moonlit Rites R1. The other two SR suggestions have no result in this chart.</p>'+model(318)+' · '+run(185)+' · '+link(gWiki+'community/damage/','Model tables')+
+ [['Moonlit Rites · SSR R1',100],['Back and Forth! · SR R5',93.59],["Hunter’s Code · SR R1",88.09*(1+.15*.75)/(1+.30*.75)],['Operation Prank · SR R1',87.22*(1+.16*.75)/(1+.32*.75)]].map(([x,v])=>'<div class=filmBar><span>'+x+'</span><strong>'+v.toFixed(2)+'%</strong><i style="width:'+v+'%"></i></div>').join('')+
+ '<p>One 30-second model with two mark types and 11 rounds of attacks. Back and Forth! is farmable, so it is shown fully refined at R5. Hunter’s Code and Operation Prank come from pulls, so their R5 results are scaled to R1 with half the passive at 75% uptime. These percentages compare damage to Moonlit Rites R1. The other two SR suggestions have no result in this chart.</p>'+model(318)+' · '+run(185)+' · '+link(gWiki+'community/damage/','Model tables')+
  '<p>For the Kibo slot, use Drablaze first. Inkchalk Haunt is an early substitute when you need CRIT. Use its corrected tooltip value.</p>'+videoRef('BV15Rk8zKEi4',145,'牢林丶')+' · '+model(563)
  }else if(n==='Faridah'){
  body='<h3>Ruby team · second Kibo slot</h3><p>With Drablaze and Radiva fixed, the creator’s comparison gave Nine-Tail 100%, Crimzol 88.39% and Starmy of the Falling Light 86.37%. Crimzol is a practical Fire source if you lack Nine-Tail. Starmy offers DEF reduction instead.</p>'+model(563)
@@ -2241,8 +2241,8 @@ const utility18={
  Anais:{73:[9,6,3],78:[8,6,2],89:[7,5,3],93:[7,5,3],59:[9,5,4]},
  Katalua:{73:[6,5,3],93:[8,5,3],86:[8,5,2],87:[5,4,2],59:[9,5,4]}
 }
-// Pull-only purple Anima (Ennead source: Standard Pulls) are rated at R1. Event, farm, story and exploration purples stay at R5.
-const anPull18=new Set(["SR Knowledge Is Power", "SR Time for a Nibble", "SR Secrets of Kung Fu", "SR Flight Training", "SR Hunter's Code", "SR Memories of a Starry Night", "SR The Wind Speaks of Wishes", "SR Memories Close at Hand", "SR Sweet Time", "SR Homecoming", "SR A Basketful of Herbs", "SR Lurker in the Dark", "SR A Maid's Rest", "SR A Dappled Gaze", "SR Runaway Clockwork Kite", "SR Operation Prank", "SR Cute Tree Climber", "SR Won't Hurt a Bit♪", "SR Future Star", "SR First Errand"])
+// Purple Anima from pulls (Ennead source: Standard Pulls or Heartbond banners) are rated at R1. Event, farm, bond story and exploration purples stay at R5.
+const anPull18=new Set(["SR Heart on Fleeting Paper", "SR Garden of Passing Rain", "SR Knowledge Is Power", "SR Time for a Nibble", "SR Secrets of Kung Fu", "SR Flight Training", "SR Hunter's Code", "SR Memories of a Starry Night", "SR The Wind Speaks of Wishes", "SR Memories Close at Hand", "SR Sweet Time", "SR Homecoming", "SR A Basketful of Herbs", "SR Lurker in the Dark", "SR A Maid's Rest", "SR A Dappled Gaze", "SR Runaway Clockwork Kite", "SR Operation Prank", "SR Cute Tree Climber", "SR Won't Hurt a Bit♪", "SR Future Star", "SR First Errand"])
 const anima18Id=Object.fromEntries(Object.entries({...outfit.an,...srGear.names,owl:'SSR Owl Call at Night',garden:'SR Garden of Passing Rain',market:'SR Curious Spirit Market'}).map(([k,v])=>[v,k]))
 // Keep the SR as an option and normalize Terara against the stronger R1 SSR in the matched test.
 characterBuilds.Terara[0]='SSR Onslaught Showdown'
@@ -2265,7 +2265,7 @@ function anima18(n,item){
  }
  const toR1={
   Ruby:{66:(1+.15*.75)/(1+.30*.75),80:(1+.16*.75)/(1+.32*.75)},
-  Xiaoyu:{68:(1+.12*.65)/(1+.24*.65)},
+  Xiaoyu:{75:.766/.806,68:(1+.12*.65)/(1+.24*.65)},
   Morwyn:{67:(1+.135*.7)/(1+.27*.7)},
   Terara:{66:.968}
  }[n]?.[id]
@@ -2274,7 +2274,7 @@ function anima18(n,item){
  const est=x=>rated(100*x,'Est. DMG','Estimated rotation damage')
  if(n==='Chiyo'){
   const t='Chiyo Starborn Luruka'
-  const value=chMath(t,id==='garden'?'sr5':'market',199,3,.75,2,1,1)/chMath(t)
+  const value=chMath(t,id==='garden'?'sr1':'market',199,3,.75,2,1,1)/chMath(t)
   return rated(value*100,'Est. DMG','Level 70 with Starborn and Luruka',1)
  }
  // Scale the closest modeled build by the relative change in its passive.
@@ -2283,7 +2283,7 @@ function anima18(n,item){
  if(n==='Xiaoyu')return est(.806*({76:1+.20*.6,91:teamAtk,88:atkSwap}[id])/(1+.10*3*.75))
  if(n==='Morwyn')return est(.92*({91:teamAtk,88:atkSwap,76:1+.20*.15,93:quiet,53:(1+.10*.7)/.94}[id])/(1+.27*.7))
  if(n==='Terara')return est(1/1.068*({68:1+.12*.65,80:1+.032*2*.50,84:1+.14*8/24,91:teamAtk,53:(1+.10*.65)/.94}[id])/(1+.30*.75))
- if(n==='Symphoria')return est(({68:1+.12*.65,75:1+.1*2*.55,76:1+.2*.5,91:teamAtk,88:atkSwap,53:(1+.10*.65)/.94}[id])*.94/(1+.15*.65))
+ if(n==='Symphoria')return est(({68:1+.12*.65,75:1+.05*2*.55,76:1+.2*.5,91:teamAtk,88:atkSwap,53:(1+.10*.65)/.94}[id])*.94/(1+.15*.65))
  const sh=n==='Shalle'
  const denom=sh?1+.20*.75+.10*.75*.70:1+.25*.20+.20*.70
  const gains={92:1+.128*.40,69:1+.125*(sh?.75:.70),71:1+.172*(sh?.75:.70),88:atkSwap,93:quiet,90:1,91:teamAtk,56:1+.05*3*.75,52:1+.10*.75}
@@ -2297,17 +2297,17 @@ function animaBadge18(n,item){
 function animaNote18(n){
  const tips={
  Ruby:'Personal damage in a short opener. A longer fight can favor Steady Effort.',
- Xiaoyu:'Personal damage estimates from different opening rotations. Heart on Fleeting Paper ranges from 78.1% to 80.6% in two personal tests. A separate team test reached 87.4%.',
+ Xiaoyu:'Personal damage estimates from different opening rotations. Heart on Fleeting Paper is 76.6% at R1 in the community model. At R5 it ranged from 78.1% to 80.6% in two personal tests, and a team test reached 87.4%.',
  Morwyn:'Team damage with Mitty and Starborn. Onslaught Showdown reached 100.6% in one opener and 95.8% in a different setup. Kitchen Secrets is the signature reference.',
  Terara:'Team damage with Han Youyou and Starborn. Onslaught Showdown R1 scored 106.8 against Hunter’s Code R5 at 100. Here the stronger pick is the reference.',
- Chiyo:'Personal damage with Starborn and Luruka. Garden uses the R5 model below. Curious Spirit Market assumes three active stacks during 75% of damage and a level 70 stat estimate.',
+ Chiyo:'Personal damage with Starborn and Luruka. Garden uses the R1 model below. Curious Spirit Market assumes three active stacks during 75% of damage and a level 70 stat estimate.',
  Shalle:'Charged attacks account for 75% of damage. Firepower Boost helps break speed but gets no extra direct damage credit.',
  Peipei:'Assumes 70% charged damage, 40% Earth and 20% Light. These categories overlap.',
  Symphoria:'Assumes 65% EX damage, three marks for Onslaught Showdown and full stacks on The Wind Speaks of Wishes. The estimated gap is about 1%. Use the purple option if you struggle to keep marks.'
  }
  const util=utility18[n]
  return `<details class=anExplain><summary>${util?'How usefulness is scored':'What the damage % means'}</summary>
- <p>${characterBuilds[n][0].replace(/^SSR? /,'')} ${characterBuilds[n][0].startsWith('SR ')?'R5':'R1'} is 100%. Gold Anima and purple Anima from pulls are rated at R1. Purple Anima from events, farming or stories are rated at R5.</p>
+ <p>${characterBuilds[n][0].replace(/^SSR? /,'')} ${characterBuilds[n][0].startsWith('SR ')&&!anPull18.has(characterBuilds[n][0])?'R5':'R1'} is 100%. Gold Anima and purple Anima from pulls, including Heartbond banners, are rated at R1. Purple Anima from events, farming, exploration or bond stories are rated at R5.</p>
  ${util?`<p>Utility is an editorial rating for this role. It does not predict damage or healing. The recommended pick sets the benchmark. Alternatives earn up to 10 points for their role, 6 for ease of activation and 4 for buff coverage.</p>
  <div class=anRubric>${Object.entries(utility18[n]).map(([key,scores])=>`<div><span>${(srGear.names[key]||outfit.an[key]||'SSR Owl Call at Night').replace(/^SSR? /,'')}</span><b>${scores.join(' + ')}</b></div>`).join('')}</div>`:`<p>${tips[n]}</p>
  <p>${['Ruby','Xiaoyu','Morwyn','Terara'].includes(n)?'DMG uses '+link(gWiki+'community/damage/','CN damage models')+'. ':''}Est. DMG uses the wiki’s rotation assumptions. ${n==='Chiyo'?'':'These rough comparisons scale an opener by passive strength and assumed uptime. Generic swaps use 75% ATK buff coverage and a 6% purple stat penalty when crossing rarities. R1 pull purples use half the R5 passive with the same uptime. Individual secondary stats and extra breaks can change the order.'}</p>`}</details>`
