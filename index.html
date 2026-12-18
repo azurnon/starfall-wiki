@@ -2241,6 +2241,8 @@ const utility18={
  Anais:{73:[9,6,3],78:[8,6,2],89:[7,5,3],93:[7,5,3],59:[9,5,4]},
  Katalua:{73:[6,5,3],93:[8,5,3],86:[8,5,2],87:[5,4,2],59:[9,5,4]}
 }
+// Pull-only purple Anima (Ennead source: Standard Pulls) are rated at R1. Event, farm, story and exploration purples stay at R5.
+const anPull18=new Set(["SR Knowledge Is Power", "SR Time for a Nibble", "SR Secrets of Kung Fu", "SR Flight Training", "SR Hunter's Code", "SR Memories of a Starry Night", "SR The Wind Speaks of Wishes", "SR Memories Close at Hand", "SR Sweet Time", "SR Homecoming", "SR A Basketful of Herbs", "SR Lurker in the Dark", "SR A Maid's Rest", "SR A Dappled Gaze", "SR Runaway Clockwork Kite", "SR Operation Prank", "SR Cute Tree Climber", "SR Won't Hurt a Bit♪", "SR Future Star", "SR First Errand"])
 const anima18Id=Object.fromEntries(Object.entries({...outfit.an,...srGear.names,owl:'SSR Owl Call at Night',garden:'SR Garden of Passing Rain',market:'SR Curious Spirit Market'}).map(([k,v])=>[v,k]))
 // Keep the SR as an option and normalize Terara against the stronger R1 SSR in the matched test.
 characterBuilds.Terara[0]='SSR Onslaught Showdown'
@@ -2248,7 +2250,7 @@ characterBuilds.Terara[1]="SR Hunter's Code"
 characterBuilds.Symphoria[0]='SSR Onslaught Showdown'
 characterBuilds.Symphoria[1]='SR The Wind Speaks of Wishes'
 function anima18(n,item){
- const id=anima18Id[item],rank=item.startsWith('SR ')?'R5':'R1'
+ const id=anima18Id[item],rank=item.startsWith('SR ')&&!anPull18.has(item)?'R5':'R1'
  const rated=(value,type,why,places=0)=>({value,type,why,places,rank})
  if(item===characterBuilds[n][0])return rated(100,'Base','Comparison baseline')
  if(utility18[n]){
@@ -2261,8 +2263,14 @@ function anima18(n,item){
   Morwyn:{67:92,58:100.6},
   Terara:{66:100/1.068}
  }
+ const toR1={
+  Ruby:{66:(1+.15*.75)/(1+.30*.75),80:(1+.16*.75)/(1+.32*.75)},
+  Xiaoyu:{68:(1+.12*.65)/(1+.24*.65)},
+  Morwyn:{67:(1+.135*.7)/(1+.27*.7)},
+  Terara:{66:.968}
+ }[n]?.[id]
  const ratio=published[n]?.[id]
- if(ratio!=null)return rated(ratio,'DMG','Published CN rotation model',1)
+ if(ratio!=null)return toR1?rated(ratio*toR1,'DMG','Published CN R5 result scaled to R1',1):rated(ratio,'DMG','Published CN rotation model',1)
  const est=x=>rated(100*x,'Est. DMG','Estimated rotation damage')
  if(n==='Chiyo'){
   const t='Chiyo Starborn Luruka'
@@ -2274,11 +2282,11 @@ function anima18(n,item){
  if(n==='Ruby')return est(.9359*({84:1+.14*8/24,91:teamAtk}[id])/atkSwap)
  if(n==='Xiaoyu')return est(.806*({76:1+.20*.6,91:teamAtk,88:atkSwap}[id])/(1+.10*3*.75))
  if(n==='Morwyn')return est(.92*({91:teamAtk,88:atkSwap,76:1+.20*.15,93:quiet,53:(1+.10*.7)/.94}[id])/(1+.27*.7))
- if(n==='Terara')return est(1/1.068*({68:1+.24*.65,80:1+.064*2*.50,84:1+.14*8/24,91:teamAtk,53:(1+.10*.65)/.94}[id])/(1+.30*.75))
- if(n==='Symphoria')return est(({68:1+.24*.65,75:1+.1*2*.55,76:1+.2*.5,91:teamAtk,88:atkSwap,53:(1+.10*.65)/.94}[id])*.94/(1+.15*.65))
+ if(n==='Terara')return est(1/1.068*({68:1+.12*.65,80:1+.032*2*.50,84:1+.14*8/24,91:teamAtk,53:(1+.10*.65)/.94}[id])/(1+.30*.75))
+ if(n==='Symphoria')return est(({68:1+.12*.65,75:1+.1*2*.55,76:1+.2*.5,91:teamAtk,88:atkSwap,53:(1+.10*.65)/.94}[id])*.94/(1+.15*.65))
  const sh=n==='Shalle'
  const denom=sh?1+.20*.75+.10*.75*.70:1+.25*.20+.20*.70
- const gains={92:1+.256*.40,69:1+.25*(sh?.75:.70),71:1+.172*(sh?.75:.70),88:atkSwap,93:quiet,90:1,91:teamAtk,56:1+.05*3*.75,52:1+.10*.75}
+ const gains={92:1+.128*.40,69:1+.125*(sh?.75:.70),71:1+.172*(sh?.75:.70),88:atkSwap,93:quiet,90:1,91:teamAtk,56:1+.05*3*.75,52:1+.10*.75}
  return est((item.startsWith('SR ')? .94:1)*gains[id]/denom)
 }
 function animaBadge18(n,item){
@@ -2299,10 +2307,10 @@ function animaNote18(n){
  }
  const util=utility18[n]
  return `<details class=anExplain><summary>${util?'How usefulness is scored':'What the damage % means'}</summary>
- <p>${characterBuilds[n][0].replace(/^SSR? /,'')} ${characterBuilds[n][0].startsWith('SR ')?'R5':'R1'} is 100%. Compare gold at R1 and purple at R5.</p>
+ <p>${characterBuilds[n][0].replace(/^SSR? /,'')} ${characterBuilds[n][0].startsWith('SR ')?'R5':'R1'} is 100%. Gold Anima and purple Anima from pulls are rated at R1. Purple Anima from events, farming or stories are rated at R5.</p>
  ${util?`<p>Utility is an editorial rating for this role. It does not predict damage or healing. The recommended pick sets the benchmark. Alternatives earn up to 10 points for their role, 6 for ease of activation and 4 for buff coverage.</p>
  <div class=anRubric>${Object.entries(utility18[n]).map(([key,scores])=>`<div><span>${(srGear.names[key]||outfit.an[key]||'SSR Owl Call at Night').replace(/^SSR? /,'')}</span><b>${scores.join(' + ')}</b></div>`).join('')}</div>`:`<p>${tips[n]}</p>
- <p>${['Ruby','Xiaoyu','Morwyn','Terara'].includes(n)?'DMG uses '+link(gWiki+'community/damage/','CN damage models')+'. ':''}Est. DMG uses the wiki’s rotation assumptions. ${n==='Chiyo'?'':'These rough comparisons scale an opener by passive strength and assumed uptime. Generic swaps use 75% ATK buff coverage and a 6% purple stat penalty when crossing rarities. Individual secondary stats and extra breaks can change the order.'}</p>`}</details>`
+ <p>${['Ruby','Xiaoyu','Morwyn','Terara'].includes(n)?'DMG uses '+link(gWiki+'community/damage/','CN damage models')+'. ':''}Est. DMG uses the wiki’s rotation assumptions. ${n==='Chiyo'?'':'These rough comparisons scale an opener by passive strength and assumed uptime. Generic swaps use 75% ATK buff coverage and a 6% purple stat penalty when crossing rarities. R1 pull purples use half the R5 passive with the same uptime. Individual secondary stats and extra breaks can change the order.'}</p>`}</details>`
 }
 
 route()
