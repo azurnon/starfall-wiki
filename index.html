@@ -1,4 +1,12 @@
 <!doctype html><html lang=en><meta charset=utf-8><style>
+.sfHome a.enneadPick{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:16px 20px;border:1px solid #354a60;border-left:4px solid #56baff;border-radius:5px;background:linear-gradient(110deg,#203549,#222733);color:#83d1ff;margin:14px 0;line-height:1.45;text-decoration:none}
+.sfHome a.enneadPick:is(:hover,:focus-visible){border-color:#71caff;background:#273d51}
+.enneadPick small{display:block;color:#83d1ff;font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:1.1px}
+.enneadPick strong{display:block;color:white;font-size:19px;margin:2px 0}
+.enneadPick span span{color:#c8d7e6;font-size:15px}
+.enneadPick b{font-size:14px;white-space:nowrap}
+@media(max-width:700px){.sfHome a.enneadPick{grid-template-columns:1fr;gap:8px;padding:14px}.enneadPick svg{display:none}.enneadPick strong{font-size:17px}}
+</style><style>
 #guideTabs{display:flex;gap:4px;padding:0 8px;background:#252936;margin:0 0 15px;scroll-margin-top:86px}
 #guideTabs a{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 18px;color:#ccd3e2;font-size:16px;font-weight:650;border-bottom:3px solid transparent}
 #guideTabs a:hover,#guideTabs a[aria-current=page]{color:#74cfff;background:#263848;border-color:currentColor}
@@ -427,7 +435,10 @@ titles.push('Home')
 const tileArt=['tushan-xiaoyu','73','metsa','starborn','maple','faridah','ruby','shalle','morwyn','mitty']
 const blurbs=['32 calculated teams · Tuning planner','40 Kibo · Aptitudes and factors','Track your weekly targets','CN and JP sources','Your bookmarked lineups','Floor guides and clear records','Find teammates for your carry','Floor 7 tiers by role and Anima','Tuning milestones by character','Teams, builds, rotations and upgrades']
 function portal(){
-return '<div class="sfHome"><h2>Guides</h2>'+new17(10)+[['Tier lists & teams',[0,7,1,6]],['Character progression',[9]],['Endgame',[5,2]],['Resources',[4,3]]].map(([name,ids])=>'<h3>'+name+'</h3><div class="sfTiles">'+ids.map(i=>'<a href="#'+pages[i]+'"><span class="sfTileArt">'+img(tileArt[i])+'</span><span><b>'+titles[i]+'</b><small>'+blurbs[i]+'</small></span>'+ic(menuIcons[i])+'</a>').join('')+'</div>').join('')+'</div>'}
+return '<div class="sfHome"><h2>Guides</h2>'+new17(10)+`<a class="enneadPick" href="https://promilia.ennead.cc/" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg>
+<span><small>Recommended resource</small><strong>Ennead · Azur Promilia Wiki</strong><span>Look up character skills, compare Anima and gear, or find Kibo on the habitat map.</span></span>
+<b>Visit Ennead ↗</b></a>`+[['Tier lists & teams',[0,7,1,6]],['Character progression',[9]],['Endgame',[5,2]],['Resources',[4,3]]].map(([name,ids])=>'<h3>'+name+'</h3><div class="sfTiles">'+ids.map(i=>'<a href="#'+pages[i]+'"><span class="sfTileArt">'+img(tileArt[i])+'</span><span><b>'+titles[i]+'</b><small>'+blurbs[i]+'</small></span>'+ic(menuIcons[i])+'</a>').join('')+'</div>').join('')+'</div>'}
 function render(){
 const navLink=i=>'<a href="#'+pages[i]+'" '+(tab===i?'aria-current="page"':'')+' onclick="closeDrawer()">'+ic(menuIcons[i])+titles[i]+'</a>'
 $('#sfNav').innerHTML=navLink(10)+menuGroups.map(([name,ids])=>'<h2>'+name+'</h2>'+ids.map(navLink).join('')).join('')
