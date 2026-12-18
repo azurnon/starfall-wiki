@@ -1,4 +1,18 @@
 <!doctype html><html lang=en><meta charset=utf-8><style>
+.uPage .charGrid .animaBox{min-width:0;container-type:inline-size}
+.uPage .charGrid .animaBox a.itemRow{display:grid;grid-template-columns:auto minmax(0,1fr) 89px;align-items:center;gap:11px;width:100%}
+.animaBox .itemRow>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.uPage .animaBox .itemRow .anPct{display:flex;align-items:flex-end;justify-content:center;flex-direction:column;gap:4px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;color:#8bd5ff}
+.anPct b{font-size:21px;line-height:1.1;letter-spacing:-.4px}.anPct>span{font-size:11px;color:#c1cadb;font-weight:600}
+.anPct.anBase b{color:#ffda87}
+.anExplain p{font-size:14px;line-height:1.5}.anRubric>div{display:flex;justify-content:space-between;gap:8px;font-size:13px;border-bottom:1px solid #394256;padding:6px 0}.anRubric b{white-space:nowrap;color:#85cff9}
+@container(max-width:410px){
+.uPage .charGrid .animaBox a.itemRow{gap:8px;grid-template-columns:42px minmax(0,1fr) 68px}
+.uPage .charGrid .animaBox a.itemRow img{width:42px;height:42px}
+.anPct b{font-size:17px}.anPct>span{font-size:10px;white-space:normal}
+.uPage .charGrid .animaBox a.itemRow strong{font-size:15px}
+}
+</style><style>
 .mdPage{container-type:inline-size;--pale:#c1cddd;line-height:1.55}
 .mdPage .mdRoster{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
 .mdRoster button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:start;gap:6px;padding:7px 4px;background:#222633;border:1px solid transparent;color:#dce5f1;border-radius:5px}
@@ -1469,14 +1483,14 @@ function weaponPanel(n){
  return '<div class=label>Gear · 5 slots</div>'+gearAdvice(n)+'<a class="itemRow weaponSlot" target="_blank" rel="noopener" href="'+gEN+path+'">'+img(key)+'<span><small>Weapon</small><strong>'+item+'</strong><small>'+(n==='Chiyo'?'Legendary +15 · Attack 30% · Dark DMG Amp 36%':'Legendary +15 · '+stats.replace('15%','30%').replace('160','320').replace('18%','36%'))+'</small></span></a><small>Weapon stats vary by <a href=#research>quality</a>. The weapon is separate from the set bonus.</small>'
 }
 function animaPanel(n,best,second,artRow){
- const ids=srGear.sr[n]
+ const ids=[...srGear.sr[n]].sort((a,b)=>anima18(n,srGear.names[b]).value-anima18(n,srGear.names[a]).value)
  const picks=ids.map(x=>srGear.names[x])
  const retained=[second,...outfit.extra[n].map(x=>outfit.an[x])].filter(x=>!picks.includes(x)&&x!==best)
  const alt=retained.map(x=>{
   const k=outfit.extra[n].find(i=>outfit.an[i]===x)
   return artRow(x,k?'':'Alternative',k?animaUse[k]:'')
  }).join('')
- return artRow(best,'Best Anima',picks.includes(best)?purpleNotes[ids[0]]:'')+
+ return artRow(best,n==='Morwyn'?'Signature Anima':'Best Anima',['Terara','Symphoria'].includes(n)?animaUse[58]:picks.includes(best)?purpleNotes[ids[0]]:'')+
  '<div class="moreLabel srLabel">'+(picks.includes(best)?'More purple Animas · 4':'Purple Animas · 5')+'</div><div class=purpleList>'+
  ids.filter(x=>srGear.names[x]!==best).map((x,i)=>artRow(srGear.names[x],!i&&!picks.includes(best)?(n==='Ruby'?'R5 opener pick':'First SR pick'):'',purpleNotes[x])).join('')+'</div>'+
  (alt?'<details><summary>Other options ('+retained.length+')</summary><div>'+alt+'</div></details>':'')
@@ -1499,14 +1513,14 @@ function characterOverview(n){
  const teamRow=a=>'<a class="otherTeam" href="#team-tier-list/'+a.i+'">'+badge(a.t)+' '+a.c.map(show).join(' · ')+'</a>'
  const artRow=(item,label,note='')=>{
  const name=item.slice(item.indexOf(' ')+1),[file,path]=buildIcons[name],rarity=item.split(' ')[0]
- return '<a class="itemRow '+rarity+'" target="_blank" rel="noopener" href="'+gEN+path+'">'+img(file)+'<span>'+(label?'<small>'+label+'</small>':'')+'<strong><span class=rarity>'+rarity+'</span> '+name+'</strong>'+(note?'<small>'+note+'</small>':'')+'</span></a>'
+ return '<a class="itemRow '+rarity+'" target="_blank" rel="noopener" href="'+gEN+path+'">'+img(file)+'<span>'+(label?'<small>'+label+'</small>':'')+'<strong><span class=rarity>'+rarity+'</span> '+name+'</strong>'+(note?'<small>'+note+'</small>':'')+'</span>'+animaBadge18(n,item)+'</a>'
  }
  const card=(x,i)=>'<div class=ally><a href="#characters/'+slug(x)+'">'+img(slug(x))+'<strong>'+show(x)+'</strong></a>'+buildLink(x,t.k[i],K[t.k[i]][0])+'</div>'
  return '<div class=charHead><h2>'+show(n)+'</h2><span>'+growth[n][0]+(chi?' · ★★★★★ Dark · One-handed':'')+'</span><button type=button onclick="document.querySelector(\'.uPick\').scrollIntoView()">Kibo &amp; upgrades</button></div>'+
  '<div class=charGrid><section><h3>How to play</h3><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></section>'+
  '<section>'+(chi?chAllies():'<div class=teamHead><h3>Recommended team</h3>'+badge(t.t)+'</div><div class=allies>'+t.c.map(card).join('')+'</div><a href="#team-tier-list/'+t.i+'">Full team guide</a> · <a href="#characters/'+slug(n)+'/tuning">'+show(n)+' Tuning</a>'+
  (others.length?'<details><summary>Other teams ('+others.length+')</summary><div>'+others.map(teamRow).join('')+'</div></details>':''))+'</section>'+
- '<section class=animaBox>'+(chi?chAnimas(artRow):animaPanel(n,best,second,artRow))+'</section>'+
+ '<section class=animaBox>'+(chi?chAnimas(artRow):animaPanel(n,best,second,artRow))+animaNote18(n)+'</section>'+
  '<section class=gearBox>'+weaponPanel(n)+'<div class=moreLabel>4-piece set</div><h3>'+gear+'</h3>'+gearTiles(n)+'<p>'+(chi?'Legendary +15 stats shown. Two pieces grant 8% CRIT Rate. Four pieces add 3.5% CRIT DMG per critical hit for 15 seconds, up to ten stacks.':effect)+'</p>'+(slotNotes[n]?'<small>'+slotNotes[n]+'</small>':'')+'</section></div>'+
  '<div class=buildTip><strong>Build tip</strong> &nbsp;'+tip+'</div>'+
  (chi?chEquipment()+chSources():filmNote(n)+'<div class=buildSources>Build picks for the featured team · '+link('https://game8.jp/azurpromilia/'+dupes[n].at(-1),'Game8 JP')+' · '+link(gWiki+'community/builds/','CN builds')+' · '+link(gEN+'anima','Anima')+' · '+link(gEN+'gear','Gear')+'</div>')
@@ -1827,12 +1841,12 @@ const chMath=(team,mode='sig',pet=199,stacks=3,focus=.75,lan=2,hand=1,supportRan
  const heal=has('Luruka'),lamp=has('Lan'),copy=has('Starborn'),med=has('Anais')
  const r=mode==='sr5'?2:1,sig=mode==='sig'||!mode
  const u=15/24
- const atk=sig?477:361
+ const market=mode==='market',atk=sig?477:market?Math.round(445*361/492):361
  const sr=supportRank||r
- const cr=.40+.055*16/24+.095+(heal?.16:0)
- const cd=1+(sig?.3725:.2794)+.06*16/24+(heal?.27+.12*sr*u:0)+(has('Faridah')?.08*stacks*.5:0)
+ const cr=.40+.055*16/24+.095+(heal?.16:0)+(market?.175*.745:0)
+ const cd=1+(sig?.3725:market?0:.2794)+.06*16/24+(heal?.27+.12*sr*u:0)+(has('Faridah')?.08*stacks*.5:0)
  const crit=(c,d)=>1+Math.min(1,c)*d
- const critAvg=(1-focus)*crit(cr,cd)+focus*crit(cr+(sig?.15:.15*r),cd+(sig?.42:0))
+ const critAvg=(1-focus)*crit(cr,cd)+focus*crit(cr+(sig?.15:market?.042*3:.15*r),cd+(sig?.42:0))
  const debuff=pet==199?(1+.055*16/24)*(1+.008*5*12/24):1+.055*16/24
  const passive=(lamp?(1+.08*lan)*(1+.15)*(1+.045*sr*u)**2:1)*(copy?1.10*1.05*1.04:1)*(med?1.08*(1+.15*.35)*(1+.10*sr*.6):1)
  return (1800+atk)*critAvg*passive*debuff*(1+.5*.4*hand)
@@ -2170,5 +2184,88 @@ function pfDuel(scores){
 }
 
 dupes.Chiyo=[0,'Dark burst','Start at C0. C1 adds Hellfire on entry and improves CRIT Rate. Check for excess CRIT Rate with Luruka or Spiritshadow Slash before investing. C2 helps maintain Dark marks through fully charged attacks.',Array.from(chCopies().matchAll(/<b>C[1-6]<\/b> (.*?)<\/p>/g),m=>m[1]),null]
+// Utility components: role impact (10), activation reliability (6), coverage (4).
+// Keys are the Anima identifiers from srGear and outfit. A character's anchor earns all 20 points.
+const utility18={
+ Maple:{94:[7,5,3],93:[8,5,3],86:[4,5,2],88:[2,6,2],owl:[9,5,4]},
+ Starborn:{94:[8,6,3],85:[8,5,3],93:[8,5,3],79:[6,2,3],86:[4,5,2]},
+ Mitty:{94:[7,6,3],85:[7,5,3],93:[8,5,3],86:[4,5,2],owl:[9,5,4]},
+ Han:{94:[7,5,3],85:[8,5,3],93:[8,5,3],84:[4,5,2],owl:[9,5,4]},
+ Lan:{74:[7,5,3],85:[8,5,3],94:[6,5,3],93:[9,5,4],86:[4,5,2]},
+ Lily:{85:[8,5,4],94:[6,5,3],93:[8,5,3],86:[5,5,2]},
+ Pengpeng:{85:[8,5,4],94:[7,5,3],93:[8,5,3],79:[4,2,2]},
+ Faridah:{72:[8,6,3],90:[7,6,3],62:[8,3,3],93:[6,5,3],91:[5,4,4],57:[8,4,4]},
+ Cathbelle:{62:[9,6,3],90:[7,6,3],77:[5,5,2],91:[6,5,4],93:[6,5,3],57:[8,5,4]},
+ Abby:{63:[9,5,4],62:[8,6,3],90:[7,6,3],91:[6,5,4],93:[6,5,3],57:[8,5,4]},
+ Nono:{62:[9,6,3],90:[7,6,3],91:[6,5,4],93:[6,5,3],86:[4,5,2],49:[8,5,2]},
+ Luruka:{73:[9,6,4],78:[8,5,2],89:[6,5,3],93:[7,5,3],86:[5,5,2],59:[9,5,4]},
+ Metsa:{78:[9,6,2],73:[6,6,3],82:[8,4,4],89:[6,5,3],93:[8,5,3],59:[9,5,4]},
+ Anais:{73:[9,6,3],78:[8,6,2],89:[7,5,3],93:[7,5,3],59:[9,5,4]},
+ Katalua:{73:[6,5,3],93:[8,5,3],86:[8,5,2],87:[5,4,2],59:[9,5,4]}
+}
+const anima18Id=Object.fromEntries(Object.entries({...outfit.an,...srGear.names,owl:'SSR Owl Call at Night',garden:'SR Garden of Passing Rain',market:'SR Curious Spirit Market'}).map(([k,v])=>[v,k]))
+// Keep the SR as an option and normalize Terara against the stronger R1 SSR in the matched test.
+characterBuilds.Terara[0]='SSR Onslaught Showdown'
+characterBuilds.Terara[1]="SR Hunter's Code"
+characterBuilds.Symphoria[0]='SSR Onslaught Showdown'
+characterBuilds.Symphoria[1]='SR The Wind Speaks of Wishes'
+function anima18(n,item){
+ const id=anima18Id[item],rank=item.startsWith('SR ')?'R5':'R1'
+ const rated=(value,type,why,places=0)=>({value,type,why,places,rank})
+ if(item===characterBuilds[n][0])return rated(100,'Base','Comparison baseline')
+ if(utility18[n]){
+  const [role,ease,time]=utility18[n][id]
+  return rated(5*(role+ease+time),'Utility',`Role ${role}/10 · Activation ${ease}/6 · Coverage ${time}/4`)
+ }
+ const published={
+  Ruby:{88:93.59,66:88.09,80:87.22,52:98.48,54:98.48},
+  Xiaoyu:{75:80.6,68:80.55,58:89},
+  Morwyn:{67:92,58:100.6},
+  Terara:{66:100/1.068}
+ }
+ const ratio=published[n]?.[id]
+ if(ratio!=null)return rated(ratio,'DMG','Published CN rotation model',1)
+ const est=x=>rated(100*x,'Est. DMG','Estimated rotation damage')
+ if(n==='Chiyo'){
+  const t='Chiyo Starborn Luruka'
+  const value=chMath(t,id==='garden'?'sr5':'market',199,3,.75,2,1,1)/chMath(t)
+  return rated(value*100,'Est. DMG','Level 70 with Starborn and Luruka',1)
+ }
+ // Scale the closest modeled build by the relative change in its passive.
+ const atkSwap=1+.18*.75,teamAtk=1+.09*.75,quiet=(1+.09*15/24)**2
+ if(n==='Ruby')return est(.9359*({84:1+.14*8/24,91:teamAtk}[id])/atkSwap)
+ if(n==='Xiaoyu')return est(.806*({76:1+.20*.6,91:teamAtk,88:atkSwap}[id])/(1+.10*3*.75))
+ if(n==='Morwyn')return est(.92*({91:teamAtk,88:atkSwap,76:1+.20*.15,93:quiet,53:(1+.10*.7)/.94}[id])/(1+.27*.7))
+ if(n==='Terara')return est(1/1.068*({68:1+.24*.65,80:1+.064*2*.50,84:1+.14*8/24,91:teamAtk,53:(1+.10*.65)/.94}[id])/(1+.30*.75))
+ if(n==='Symphoria')return est(({68:1+.24*.65,75:1+.1*2*.55,76:1+.2*.5,91:teamAtk,88:atkSwap,53:(1+.10*.65)/.94}[id])*.94/(1+.15*.65))
+ const sh=n==='Shalle'
+ const denom=sh?1+.20*.75+.10*.75*.70:1+.25*.20+.20*.70
+ const gains={92:1+.256*.40,69:1+.25*(sh?.75:.70),71:1+.172*(sh?.75:.70),88:atkSwap,93:quiet,90:1,91:teamAtk,56:1+.05*3*.75,52:1+.10*.75}
+ return est((item.startsWith('SR ')? .94:1)*gains[id]/denom)
+}
+function animaBadge18(n,item){
+ const a=anima18(n,item)
+ const pct=a.value.toFixed(a.places).replace(/\.0$/,'')+'%'
+ return `<span class="anPct ${a.type==='Base'?'anBase':''}" title="${a.why}"><b>${pct}</b><span>${a.rank} · ${a.type}</span></span>`
+}
+function animaNote18(n){
+ const tips={
+ Ruby:'Personal damage in a short opener. A longer fight can favor Steady Effort.',
+ Xiaoyu:'Personal damage estimates from different opening rotations. Heart on Fleeting Paper ranges from 78.1% to 80.6% in two personal tests. A separate team test reached 87.4%.',
+ Morwyn:'Team damage with Mitty and Starborn. Onslaught Showdown reached 100.6% in one opener and 95.8% in a different setup. Kitchen Secrets is the signature reference.',
+ Terara:'Team damage with Han Youyou and Starborn. Onslaught Showdown R1 scored 106.8 against Hunter’s Code R5 at 100. Here the stronger pick is the reference.',
+ Chiyo:'Personal damage with Starborn and Luruka. Garden uses the R5 model below. Curious Spirit Market assumes three active stacks during 75% of damage and a level 70 stat estimate.',
+ Shalle:'Charged attacks account for 75% of damage. Firepower Boost helps break speed but gets no extra direct damage credit.',
+ Peipei:'Assumes 70% charged damage, 40% Earth and 20% Light. These categories overlap.',
+ Symphoria:'Assumes 65% EX damage, three marks for Onslaught Showdown and full stacks on The Wind Speaks of Wishes. The estimated gap is about 1%. Use the purple option if you struggle to keep marks.'
+ }
+ const util=utility18[n]
+ return `<details class=anExplain><summary>${util?'How usefulness is scored':'What the damage % means'}</summary>
+ <p>${characterBuilds[n][0].replace(/^SSR? /,'')} ${characterBuilds[n][0].startsWith('SR ')?'R5':'R1'} is 100%. Compare gold at R1 and purple at R5.</p>
+ ${util?`<p>Utility is an editorial rating for this role. It does not predict damage or healing. The recommended pick sets the benchmark. Alternatives earn up to 10 points for their role, 6 for ease of activation and 4 for buff coverage.</p>
+ <div class=anRubric>${Object.entries(utility18[n]).map(([key,scores])=>`<div><span>${(srGear.names[key]||outfit.an[key]||'SSR Owl Call at Night').replace(/^SSR? /,'')}</span><b>${scores.join(' + ')}</b></div>`).join('')}</div>`:`<p>${tips[n]}</p>
+ <p>${['Ruby','Xiaoyu','Morwyn','Terara'].includes(n)?'DMG uses '+link(gWiki+'community/damage/','CN damage models')+'. ':''}Est. DMG uses the wiki’s rotation assumptions. ${n==='Chiyo'?'':'These rough comparisons scale an opener by passive strength and assumed uptime. Generic swaps use 75% ATK buff coverage and a 6% purple stat penalty when crossing rarities. Individual secondary stats and extra breaks can change the order.'}</p>`}</details>`
+}
+
 route()
 </script></html>
